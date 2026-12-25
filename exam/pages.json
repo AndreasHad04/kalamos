@@ -1,8 +1,8 @@
 {
  "kalamos-pages-PHerc0009B-first.zip": {
   "scroll": "PHerc0009B",
-  "sha256": "ceb08f4e80d6067cb80ea8a60f769c7e2e241ebe35b718fdb67f09a3d4a44073",
-  "bytes": 885171666,
+  "sha256": "d409b9abacdd076f010405e211cd31945bc925e9a3856c52973b5c1ca45e2413",
+  "bytes": 885172839,
   "pages": [
    "PHerc0009B_20250510172639_old",
    "PHerc0009B_20250510172804_old",
@@ -26,8 +26,8 @@
  },
  "kalamos-pages-PHerc0009B-rebuilt.zip": {
   "scroll": "PHerc0009B",
-  "sha256": "ea9a46c53808e780773bde801361b7c56feb5f71052777e5b1bdab2a403cc4cd",
-  "bytes": 929398604,
+  "sha256": "657bee0e2994d63491e812a6d0f5aaf690a959180b8ba88dfcee9d38ce1af4fa",
+  "bytes": 929399777,
   "pages": [
    "PHerc0009B_20250510172639_vct",
    "PHerc0009B_20250510172804_vct",
@@ -51,8 +51,8 @@
  },
  "kalamos-pages-PHerc0139.zip": {
   "scroll": "PHerc0139",
-  "sha256": "d85f26e530111926b0ac99246f60073d90571ea3ed7db9f17ca05f4edc9e7f72",
-  "bytes": 843834147,
+  "sha256": "19d9e209c62f385cff031e8b5345099fbea1809b5db00467128d595d7bd069ee",
+  "bytes": 843835320,
   "pages": [
    "PHerc0139_20250108000000-w025_2025010863_old",
    "PHerc0139_20250108000000-w025_2025010863_vct",
@@ -74,8 +74,8 @@
  },
  "kalamos-pages-PHerc0306B.zip": {
   "scroll": "PHerc0306B",
-  "sha256": "31a6e0b41b188ee6f66a8548ce8752d3468e3fa7bac8f1faeca499f4e61931f4",
-  "bytes": 310140317,
+  "sha256": "dc5706a89f23a148ba7d6974759956957033b39ad97ff293c174f139facd1e44",
+  "bytes": 309349983,
   "pages": [
    "PHerc0306B_HL-20261104000001-0_old",
    "PHerc0306B_HL-20261104000001-10_old",
@@ -95,8 +95,8 @@
  },
  "kalamos-pages-PHerc0343P.zip": {
   "scroll": "PHerc0343P",
-  "sha256": "9d28cee46ce45d7bf39fd56de0d00b84e0072d3c8b897cdb1f1cdd92e5e4c08c",
-  "bytes": 817303556,
+  "sha256": "1b615c359b750771255287fcfc984fba1f653af25c2f9559aed87316d13815c3",
+  "bytes": 817304729,
   "pages": [
    "PHerc0343P_20250511003658-tifxyz_old",
    "PHerc0343P_20250511003658-tifxyz_vct",
@@ -118,8 +118,8 @@
  },
  "kalamos-pages-PHerc0841.zip": {
   "scroll": "PHerc0841",
-  "sha256": "5df4a88bf1efdb34d7e4f5fc389a07a2ff3c6d9263f28c77c625fbf648d0016a",
-  "bytes": 560885410,
+  "sha256": "4594522c81eb910174ef250483db14ad47312b8faae95f9a56237c126ada7aca",
+  "bytes": 560886583,
   "pages": [
    "PHerc0841_20260220213127-w00__0_old",
    "PHerc0841_20260220213127-w00__1_old",
@@ -137,8 +137,8 @@
  },
  "kalamos-pages-PHerc0846B.zip": {
   "scroll": "PHerc0846B",
-  "sha256": "4d28328b52ee1a05dcf34522d95b4aa77140cacc54c16c7445c447da454479f5",
-  "bytes": 63730272,
+  "sha256": "c07ee5e57a18e22a4a6f10a5864f04d4d8f339a1ee4d080ae813e7181c34420c",
+  "bytes": 62981106,
   "pages": [
    "PHerc0846B_HL-20261118030001-0_old",
    "PHerc0846B_HL-20261118030001-1_old",
@@ -149,8 +149,8 @@
  },
  "kalamos-pages-PHerc1447.zip": {
   "scroll": "PHerc1447",
-  "sha256": "75b3fbb2f62ac40f93571cf154b4eb6b8153f27b9a319f6e672c579661cb30ff",
-  "bytes": 999727592,
+  "sha256": "ceb2c8d70ea6eb785f8278fd8abf4006e7a310aabda1fa4234102bdba5459fa4",
+  "bytes": 999728765,
   "pages": [
    "PHerc1447_w058_new",
    "PHerc1447_w058_old",

@@ -39,7 +39,7 @@ class Reader:
         y0, y1, x0, x1 = part or (0, whole[0], 0, whole[1])
         c, mid = self.win, stack.shape[0] // 2
         st = torch.from_numpy(np.ascontiguousarray(stack[[mid + k + self.move for k in self.planes]] * ok[None]))
-        ok = F.pad(torch.from_numpy(ok), (0, max(0, c - ok.shape[1]), 0, max(0, c - ok.shape[0])))
+        ok = F.pad(torch.from_numpy(np.ascontiguousarray(ok)), (0, max(0, c - ok.shape[1]), 0, max(0, c - ok.shape[0])))
         st = F.pad(st, (0, ok.shape[1] - st.shape[2], 0, ok.shape[0] - st.shape[1]))
         s = F.pad(ok.double().cumsum(0).cumsum(1), (1, 0, 1, 0))
         yx = [(y - at[0], x - at[1]) for y in self.starts(whole[0], y0, y1) for x in self.starts(whole[1], x0, x1)]
@@ -98,6 +98,24 @@ class Small(Reader):
         with torch.autocast('cuda', torch.bfloat16, enabled=self.device == 'cuda'):
             p = self.net(level(x, 1e-3)[:, None])
         return F.interpolate(p.float(), size=(self.win, self.win), mode='bilinear', align_corners=False)[:, 0]
+
+
+def seen(r, side, stack, ok, at, whole, part):
+    """what reader r gives for one side of the sheet. Down is read as one sees the sheet from there, mirrored and with the
+    layers the other way round, and laid back"""
+    if side == 'up':
+        return r(stack, ok, at, whole, part)
+    w = whole[1]
+    return r(stack[::-1, :, ::-1], ok[:, ::-1], (at[0], w - at[1] - ok.shape[1]), whole, (*part[:2], w - part[3], w - part[2]))[:, ::-1]
+
+
+def around(readers, whole, part, sides):
+    """top, bottom, left and right of what the windows need that touch a part of the map"""
+    (h, w), (y0, y1, x0, x1) = whole, part
+    q = [(y, y + r.win) for r in readers for y in r.starts(h, y0, y1)]
+    p = [(x, x + r.win) for r in readers for x in r.starts(w, x0, x1)] if 'up' in sides else []
+    p += [(w - x - r.win, w - x) for r in readers for x in r.starts(w, w - x1, w - x0)] if 'down' in sides else []
+    return min(a for a, _ in q), min(max(b for _, b in q), h), max(min(a for a, _ in p), 0), min(max(b for _, b in p), w)
 
 
 def mix(large, small):

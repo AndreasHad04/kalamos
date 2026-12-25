@@ -1,10 +1,10 @@
 # KALAMOS
 
-KALAMOS reads ink on flattened sheets of the Herculaneum scrolls. It takes a mesh and a scan, from your disk or straight from the server of the Vesuvius Challenge, and writes the ink map. One command, on a CUDA card, on a Mac or on a plain processor. On three scrolls that none of these nets learned from (only OpenReader V5 knows a part of one), **KALAMOS L** reaches 0.863, Studio 0.855, Reader V5 0.844 and OpenReader V5 0.777 (area under the ROC curve, 1 is perfect, 0.5 is a coin).
+KALAMOS reads ink on flattened sheets of the Herculaneum scrolls. It takes a mesh and a scan, from your disk or straight from the server of the Vesuvius Challenge, and writes the ink map. One command, on a CUDA card, on a Mac or on a plain processor. On three scrolls that none of these nets learned from (only OpenReader V5 knows a part of one), **KALAMOS L** is 0.011 ± 0.009 ahead of Reader V5: 0.859 against 0.848, Studio 0.851, OpenReader V5 0.771 (area under the ROC curve, 1 is perfect, 0.5 is a coin). The lead is clearer elsewhere: 86.9% of the known letters of PHerc. Paris 4 read right (Reader V5 84.5%) and 25 wrong ones in their place (41), 12.2% of blank papyrus marked as ink (14.7%), 0.894 on other sheets of scrolls they know (0.850).
 
 **A part of the weights of KALAMOS L was trained on the reserved top thirds of eight prize scrolls. By the rules of the 3D Ink Detection Prize nobody may use it in an entry there, and no labels for an entry may come from it.** Its weights are under CC BY-NC 4.0. Why it is in there: I compete for that prize too. A net of the same kind without that part is in my own entry and comes out with it by 10 January 2027.
 
-**KALAMOS S** is the small net beside it. It is clean for every use: nothing in it has seen a reserved third, and code and weights are MIT whole. It reads 263 cm² a minute on one RTX PRO 6000, Reader V5 48, and reaches 0.838 on the same three scrolls. That is why it is in here too.
+**KALAMOS S** is the small net beside it. It is clean for every use: nothing in it has seen a reserved third, and code and weights are MIT whole. It reads 263 cm² a minute on one RTX PRO 6000, five times as much as Reader V5, and reaches 0.832 on the same three scrolls. That is why it is in here too.
 
 ![The same places read by Reader V5 and by KALAMOS, beside the scan and the label](pictures/pairs.jpg)
 
@@ -15,10 +15,10 @@ KALAMOS reads ink on flattened sheets of the Herculaneum scrolls. It takes a mes
 | | [Reader V5](https://huggingface.co/domenicor046/reader-v5) | [OpenReader V5](https://huggingface.co/LeeXiangNO1/trigeo-ink-3d) | [Studio](https://huggingface.co/paranke/vesuvius-studio-multiscroll-cpt-20261023) | **KALAMOS S** | **KALAMOS L** |
 |---|---|---|---|---|---|
 | *licence of the weights* | CC BY-NC | MIT | CC BY-NC | MIT | CC BY-NC |
-| **Scrolls none of them learned from** (PHerc. 1447, 0306B, 0846B) | 0.844 | 0.777 | 0.855 | 0.838 | **0.863** |
+| **Scrolls none of them learned from** (PHerc. 1447, 0306B, 0846B) | 0.848 | 0.771 | 0.851 | 0.832 | **0.859** |
 | PHerc. 1447 alone, two sheets in three volumes | 0.846 | 0.760 | 0.842 | 0.830 | **0.851** |
-| PHerc. 0306B, 14 pieces labelled by hand | 0.797 | 0.787 | 0.808 | 0.807 | **0.829** |
-| PHerc. 0846B, 5 pieces labelled by hand | 0.889 | 0.785 | **0.916** | 0.876 | 0.909 |
+| PHerc. 0306B, 14 pieces labelled by hand | 0.798 | 0.784 | 0.793 | 0.804 | **0.821** |
+| PHerc. 0846B, 5 pieces labelled by hand | 0.900 | 0.769 | **0.918** | 0.861 | 0.905 |
 | PHerc. 0841, known to Studio and so to L | 0.894 | 0.775 | 0.927 | 0.907 | **0.930** |
 | Other sheets of scrolls they know (PHerc. 0009B, 0343P, 0139) | 0.850 | 0.751 | 0.875 | 0.875 | **0.894** |
 | Known letters of PHerc. Paris 4 read right, out of 1,347. Paris 4 was in the training of the nets KALAMOS started from | 84.5% | 63.3% | 82.7% | **87.2%** | 86.9% |
@@ -28,7 +28,7 @@ KALAMOS reads ink on flattened sheets of the Herculaneum scrolls. It takes a mes
 
 The first six numbers are the area under the ROC curve: how often a place with ink gets a higher value than a blank one, 0.5 is a coin, 1 is perfect. They are counted on 63 test pages with labels drawn by hand or made from finer scans.
 
-Read the first line first, nobody can have learned those by heart. KALAMOS L is ahead of Reader V5 there by 0.019 ± 0.010 and of Studio by 0.008 ± 0.004. KALAMOS S stays 0.006 ± 0.006 below Reader V5 and is ahead of the other readers with MIT weights that I tried: of OpenReader V5 by 0.060 ± 0.014, of the two nets it was made from by 0.004 ± 0.002 and 0.006 ± 0.003. On PHerc. 1447 it depends on the volume: on the first one and on its reconstruction Reader V5 is a little ahead of KALAMOS L (0.853 and 0.859 against 0.850 and 0.852, within the error), on the 8.139 µm scan of December KALAMOS L is ahead (0.851 against 0.826). On PHerc. 0846B Studio reads better than KALAMOS L. On other sheets of scrolls they know KALAMOS S leads Reader V5 by 0.025 ± 0.004, KALAMOS L by 0.043 ± 0.002.
+Read the first line first, nobody can have learned those by heart. KALAMOS L is ahead of Reader V5 there by 0.011 ± 0.009 and of Studio by 0.008 ± 0.005. KALAMOS S stays 0.016 ± 0.006 below Reader V5 and is ahead of the other readers with MIT weights that I tried: of OpenReader V5 by 0.061 ± 0.015, of the two nets it was made from by 0.009 ± 0.003 and 0.006 ± 0.004. On PHerc. 1447 it depends on the volume: on the first one and on its reconstruction Reader V5 is a little ahead of KALAMOS L (0.853 and 0.859 against 0.850 and 0.852, within the error), on the 8.139 µm scan of December KALAMOS L is ahead (0.851 against 0.826). On PHerc. 0846B Studio reads better than KALAMOS L. On other sheets of scrolls they know KALAMOS S leads Reader V5 by 0.025 ± 0.005, KALAMOS L by 0.043 ± 0.002.
 
 The letters are my own test: a letter recognizer reads the maps where the text is known. I tried ten recognizers in four groupings, and in each grouping the maps of both KALAMOS nets give more right letters than those of Reader V5. How many letters turn into another one depends on the recognizer.
 
@@ -53,8 +53,9 @@ kalamos $B/segments/20260928183144-w060/mesh/20260928183144-on-20250521151220-8.
 ```
 
 * **Where a scroll has a reconstruction of 23 December, read that one.** KALAMOS L scores higher on it on all four scrolls that have both, by 0.002 to 0.027.
-* **Where you are not sure that the mesh lies on the sheet, read several depths and look:** `--depth -4,-2,0,2,4` moves the mesh by so many voxels and writes one map for each. Minus is deeper, away from the side that is read. One page of PHerc. 0306B goes from 0.71 to 0.78 when it is read two voxels deeper. On the three new scrolls together KALAMOS S has 0.843 two voxels below the mesh and 0.838 on it, on the older meshes of PHerc. 0009B, 0343P and 0139 0.867 and 0.875. I tried to let the reader pick the depth by itself. That spoiled pages whose mesh was right, so the choice is yours.
-* `--net S` takes the small net, `--side both` reads both sides of the sheet, `--box top,bottom,left,right` a part of it. A part gets the same values as in the whole map.
+* **Where you are not sure that the mesh lies on the sheet, read several depths and look:** `--depth -4,-2,0,2,4` moves the mesh by so many voxels and writes one map for each. Minus is deeper, away from the side that is read. One page of PHerc. 0306B goes from 0.69 to 0.78 when it is read two voxels deeper. On the three new scrolls together KALAMOS S has 0.838 two voxels below the mesh and 0.832 on it, on the older meshes of PHerc. 0009B, 0343P and 0139 0.867 and 0.875. I tried to let the reader pick the depth by itself. That spoiled pages whose mesh was right, so the choice is yours.
+* **A mesh can lie either way round.** Most show the text as one reads it. Some show it as in a mirror, the traced ones of PHerc. 0306B and 0846B among my test pages do, and there the text lies on the other side: `--side down` reads the sheet as one sees it from there and lays the map back on the mesh. On the wrong side the reader looks at the back of the papyrus: KALAMOS L falls from 0.859 to 0.575 on the three new scrolls. So when you see no letters, try `--side both` before anything else, it writes both maps.
+* `--net S` takes the small net, `--box top,bottom,left,right` a part of the sheet. A part gets the same values as in the whole map.
 * A sheet from a finer scan: take the level closest to 9 µm and say how many voxels of the mesh go into one, for a 2.4 µm scan `.../2` and `--shrink 4`.
 * The 69 cm² a minute of KALAMOS L need the engine in `engine/`: an RTX PRO 6000 Blackwell card, a clone of this repository and `bash engine/build.sh` (CUDA 13, gcc). Everywhere else L runs in PyTorch, on the same card 24 cm² a minute. S needs nothing of it.
 * It looks how much memory is free, picks its block size by it, and stops with a plain sentence when that is not enough.
@@ -78,17 +79,17 @@ You get the table above with error bars, every set apart. The pack has 105 pages
 * 823 crops at 713 places of PHerc. 0009B, PHerc. 0139, PHerc. 0343P and PHerc. 0814, with the ink maps the Vesuvius Challenge publishes for the finer scans of the same sheets. S saw 797 crops at 695 places of them.
 * 59 sheets, 433 cm², of PHerc. 0125, PHerc. 0257, PHerc. 0800, PHerc. 0813, PHerc. 1203 and PHerc. 1218. For S their labels are the maps of the two nets KALAMOS S started from, for L the maps of Studio as well.
 * L only: 194 places without any label, 705 cm² on 14 papyri, PHerc. 0125, PHerc. 0191, PHerc. 0257, PHerc. 0800, PHerc. 0813, PHerc. 1203, PHerc. 1218 and PHerc. 1545 over their full height, and PHerc. 0525, PHerc. 1482p, PHerc. 1585p, PHerc. 1592p, PHerc. 1756p and cass94snumero. That was a last stage, where the net learned to give what its own parts give together: Studio, the net trained on the crops and sheets, and the two small nets.
-* The nets it started from: [argus-v3-ik-clean](https://huggingface.co/l1t-w1n/argus-v3-ik-clean) by l1t-w1n and [Rectina m6](https://huggingface.co/evilaliv3/rectina) by evilaliv3, for the 3D net of L [Studio](https://huggingface.co/paranke/vesuvius-studio-multiscroll-cpt-20261023) by Priyank Aranke. The weights here are averages of the original and the trained ones, in the 3D net 45 parts Studio, 45 parts the net trained on the crops and sheets, 10 parts the one from the last stage. This last part changes the reading by less than 0.003: 0.8631 with it and 0.8635 without on the scrolls none learned from, 0.8937 and 0.8930 on other sheets of known scrolls, at most 0.0010 on any of the twelve sets, and 12.2% against 12.1% of blank papyrus marked.
+* The nets it started from: [argus-v3-ik-clean](https://huggingface.co/l1t-w1n/argus-v3-ik-clean) by l1t-w1n and [Rectina m6](https://huggingface.co/evilaliv3/rectina) by evilaliv3, for the 3D net of L [Studio](https://huggingface.co/paranke/vesuvius-studio-multiscroll-cpt-20261023) by Priyank Aranke. The weights here are averages of the original and the trained ones, in the 3D net 45 parts Studio, 45 parts the net trained on the crops and sheets, 10 parts the one from the last stage. This last part changes the reading by less than 0.003: 0.8588 with it and 0.8591 without on the scrolls none learned from, 0.8937 and 0.8930 on other sheets of known scrolls, at most 0.0010 on any of the twelve sets, and 12.2% against 12.1% of blank papyrus marked.
 
 What the parts give, the same test:
 
 | | argus-v3-ik-clean alone | Rectina m6 alone | both, mean of the logits | KALAMOS S |
 |---|---|---|---|---|
-| scrolls new to all of them | 0.833 | 0.832 | 0.838 | 0.838 |
+| scrolls new to all of them | 0.823 | 0.826 | 0.830 | 0.832 |
 | PHerc. 0841, new to them too | 0.896 | 0.891 | 0.902 | 0.907 |
 | other sheets of scrolls they know | 0.859 | 0.865 | 0.868 | 0.875 |
 
-So on new scrolls the gain of S comes from two nets of different build that make different mistakes. My training adds where there were ink maps to learn from. Alone it cost 0.003 on new scrolls, that is why the weights are averages.
+So on new scrolls the gain of S comes from two nets of different build that make different mistakes. My training adds where there were ink maps to learn from, 0.007 on other sheets of known scrolls. On new ones it changes little: 0.833 for the trained nets alone, 0.830 for their parents, 0.832 for the averages of both that are KALAMOS S.
 
 PHerc. 1447, 0306B and 0846B were in none of it. PHerc. 0841 was in the training of Studio. They are the test.
 

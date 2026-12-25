@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from kalamos import memory
 from kalamos.layers import cut
 from kalamos.nets import Conv, InkNet, PlanarNet
-from kalamos.read import Large, Small
+from kalamos.read import Large, Small, around, seen
 from kalamos.scan import Scan
 from kalamos.surface import Surface
 
@@ -91,6 +91,23 @@ def test_same_map_in_tiles():
     whole = r(st, ok)
     part = r(st[:, 128:, 0:896], ok[128:, 0:896], (128, 0), ok.shape, (400, 520, 300, 410))
     assert np.abs(part - whole[400:520, 300:410]).max() < 1e-3
+
+
+def test_other_side():
+    """from below a sheet reads like the mirrored sheet with its layers turned round, also in tiles"""
+    torch.manual_seed(1)
+    save_file(PlanarNet().state_dict(), D / 'o.safetensors')
+    r = Small(D / 'o.safetensors', 'cpu', 1)
+    st, ok = np.random.default_rng(5).integers(30, 200, (21, 500, 900), dtype=np.uint8), np.ones((500, 900), bool)
+    ok[:80, 600:] = False
+    whole = seen(r, 'down', st, ok, (0, 0), ok.shape, (0, 500, 0, 900))
+    assert np.abs(whole - r(np.ascontiguousarray(st[::-1, :, ::-1]), np.ascontiguousarray(ok[:, ::-1]))[:, ::-1]).max() < 1e-3
+    assert np.abs(whole - r(st, ok)).max() > 1e-2
+    for sides in (('down',), ('up', 'down')):
+        t = 100, 260, 590, 700
+        a0, a1, b0, b1 = around([r], ok.shape, t, sides)
+        part = seen(r, 'down', st[:, a0:a1, b0:b1], ok[a0:a1, b0:b1], (a0, b0), ok.shape, t)
+        assert np.abs(part - whole[100:260, 590:700]).max() < 1e-3
 
 
 def test_convolution():

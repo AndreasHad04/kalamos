@@ -17,7 +17,7 @@ import torch
 from . import __version__
 from . import memory
 from .layers import cut
-from .read import Large, Small, ink, mix
+from .read import Large, Small, around, ink, mix, seen
 from .scan import Scan
 from .surface import Surface
 from .weights import find
@@ -30,7 +30,7 @@ def main():
     p.add_argument('out')
     p.add_argument('--net', choices=('S', 'L'), default='L', help='L: the 3D net with the two planar nets (weights CC BY-NC 4.0). S: the planar nets alone, five times faster (MIT)')
     p.add_argument('--shrink', type=int, default=1, help='voxels of the mesh per voxel of the level, 4 for level 2 of a 2.4 um scan')
-    p.add_argument('--side', choices=('up', 'down', 'both'), default='up', help='up: the text lies on the side the normals come from. both writes OUT.tif and OUT.down.tif')
+    p.add_argument('--side', choices=('up', 'down', 'both'), default='up', help='up: the map shows the text the right way round. down: a mesh that shows it as in a mirror, its text lies on the other side. both writes OUT.tif and OUT.down.tif')
     p.add_argument('--depth', default='0', help='where the mesh may lie off the sheet: read it moved by so many voxels, up to 7 either way, more is nearer to the side that is read. -4,0,4 reads three times and writes OUT.depth-4.tif, OUT.tif (on the mesh) and OUT.depth+4.tif')
     p.add_argument('--box', help='only a part of the map: top,bottom,left,right in pixels')
     p.add_argument('--tile', type=int, help='pixels that are cut and read at once (default: 3072, fewer when memory is short)')
@@ -63,17 +63,16 @@ def main():
     for y in range(y0, y1, tile):
         for x in range(x0, x1, tile):                 # the map does not depend on the tiles, see Reader.starts
             t = y, min(y + tile, y1), x, min(x + tile, x1)
-            (a0, a1), (b0, b1) = ((min(v for v, _ in q), min(max(v + c for v, c in q), n)) for q, n in (([(v, r.win) for r in nets for v in r.starts(n, *t[2 * k:2 * k + 2])], n) for k, n in enumerate(f.shape)))
+            a0, a1, b0, b1 = around(nets, f.shape, t, sides)
             st, ok = cut(scan, f, a0, a1, b0, b1, 31, a.device)
             here = ok[t[0] - a0:t[1] - a0, t[2] - b0:t[3] - b0]
             if not here.any():
                 continue
             papyrus += int(here.sum())
             for s, d in maps:
-                q = st if s == 'up' else st[::-1]
                 for r in nets:
                     r.move = d
-                m = [r(q, ok, (a0, b0), f.shape, t) for r in nets]
+                m = [seen(r, s, st, ok, (a0, b0), f.shape, t) for r in nets]
                 maps[s, d][t[0] - y0:t[1] - y0, t[2] - x0:t[3] - x0] = np.round(ink(mix(m[0] if large else None, m[-2:]), here) * 255)
             print(f'{time.time() - t0:.0f} s, row {y}, column {x}, {scan.fetched / 1e6:.0f} MB of the scan read, {memory.own() / 1e9:.1f} GB in use', file=sys.stderr, flush=True)
     out = Path(a.out)
