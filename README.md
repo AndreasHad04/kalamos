@@ -8,6 +8,8 @@ KALAMOS reads ink on flattened sheets of the Herculaneum scrolls. It takes a mes
 
 ![The same places read by Reader V5 and by KALAMOS, beside the scan and the label](pictures/pairs.jpg)
 
+[Drag a line between any two readers in your browser](https://andreashad04.github.io/kalamos/), or watch [the film](https://andreashad04.github.io/kalamos/film/) (24 seconds).
+
 *Places on the test scrolls, picked where the label itself is clearest and by no reader. All maps are painted by the same rule. [Single pictures](pictures/pairs)*
 
 ## How well it reads
@@ -54,11 +56,12 @@ kalamos $B/segments/20260928183144-w060/mesh/20260928183144-on-20250521151220-8.
 
 * **Where a scroll has a reconstruction of 23 December, read that one.** KALAMOS L scores higher on it on all four scrolls that have both, by 0.002 to 0.027.
 * **Where you are not sure that the mesh lies on the sheet, read several depths and look:** `--depth -4,-2,0,2,4` moves the mesh by so many voxels and writes one map for each. Minus is deeper, away from the side that is read. One page of PHerc. 0306B goes from 0.69 to 0.78 when it is read two voxels deeper. On the three new scrolls together KALAMOS S has 0.838 two voxels below the mesh and 0.832 on it, on the older meshes of PHerc. 0009B, 0343P and 0139 0.867 and 0.875. I tried to let the reader pick the depth by itself. That spoiled pages whose mesh was right, so the choice is yours.
-* **A mesh can lie either way round.** Most show the text as one reads it. Some show it as in a mirror, the traced ones of PHerc. 0306B and 0846B among my test pages do, and there the text lies on the other side: `--side down` reads the sheet as one sees it from there and lays the map back on the mesh. On the wrong side the reader looks at the back of the papyrus: KALAMOS L falls from 0.859 to 0.575 on the three new scrolls. So when you see no letters, try `--side both` before anything else, it writes both maps.
+* **A mesh can lie either way round.** Most show the text as one reads it. Some show it as in a mirror, the traced ones of PHerc. 0306B and 0846B among my test pages do, and there the text lies on the other side: `--side down` reads the sheet as one sees it from there and lays the map back on the mesh (in that picture the letters stand as in a mirror, flip it to read them). On the wrong side the reader looks at the back of the papyrus: KALAMOS L falls from 0.859 to 0.575 on the three new scrolls. So when you see no letters, try `--side both` before anything else, it writes both maps.
 * `--net S` takes the small net, `--box top,bottom,left,right` a part of the sheet. A part gets the same values as in the whole map.
 * A sheet from a finer scan: take the level closest to 9 µm and say how many voxels of the mesh go into one, for a 2.4 µm scan `.../2` and `--shrink 4`.
 * The 69 cm² a minute of KALAMOS L need the engine in `engine/`: an RTX PRO 6000 Blackwell card, a clone of this repository and `bash engine/build.sh` (CUDA 13, gcc). Everywhere else L runs in PyTorch, on the same card 24 cm² a minute. S needs nothing of it.
 * It looks how much memory is free, picks its block size by it, and stops with a plain sentence when that is not enough.
+* More reads of the same sheet bring little, so the program reads once: a second one upside down gives KALAMOS L 0.002 on the three new scrolls, ten reads (turned, mirrored, moved) 0.004. A mesh that lies better on the sheet brings more than that.
 * The map has one pixel per voxel, black is 0. The value ranks places, it is not a probability. Beside it lies a json with everything that was used.
 
 ## Test your own reader

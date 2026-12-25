@@ -1,6 +1,6 @@
 [project]
 name = "kalamos"
-version = "0.1"
+version = "1.0"
 description = "Reads carbon ink on flattened sheets of the Herculaneum scrolls"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
