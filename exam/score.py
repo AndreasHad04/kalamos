@@ -10,7 +10,8 @@ A, B    readers: a name and the folder with their maps, one file NAME.npy (or .t
 The number is the area under the ROC curve: how often a place with ink gets a higher value than a blank one. Two kinds
 of labels: PHerc1447, 0306B and 0846B were labelled by hand, the other pages take the organisers' ink map of the finer
 scan of the same sheet (over 150 is ink, under 60 blank, the rest does not count). Error bars: pages, or where a set has
-only one or two of them blocks of 640 pixels, are drawn again 4,000 times, always the same draw for all readers.
+only one or two of them blocks of 640 pixels, are drawn again 4,000 times, always the same draw for all readers. The
+first number has its own error, the second is the difference to the first reader with the error of that difference.
 """
 import json
 import sys
@@ -122,9 +123,9 @@ def main():
         for t in readers:
             v = np.mean([x[t] for x in rows], 0)
             d = v - np.mean([x[first] for x in rows], 0)
-            e, more = np.nanstd(d[1:]), np.mean(d[1:][np.isfinite(d[1:])] > 0)
-            table.setdefault(title, {})[t] = dict(auc=round(float(v[0]), 4), diff=round(float(d[0]), 4), error=round(float(e), 4), better=round(float(more), 3))
-            print(f'  {t:28s} {v[0]:.4f}' + ('' if t == first else f'   {d[0]:+.4f} +- {e:.4f}, better in {100 * more:.0f} of 100 draws'))
+            own, e, more = np.nanstd(v[1:]), np.nanstd(d[1:]), np.mean(d[1:][np.isfinite(d[1:])] > 0)
+            table.setdefault(title, {})[t] = dict(auc=round(float(v[0]), 4), spread=round(float(own), 4), diff=round(float(d[0]), 4), error=round(float(e), 4), better=round(float(more), 3))
+            print(f'  {t:28s} {v[0]:.4f} +- {own:.4f}' + ('' if t == first else f'   {d[0]:+.4f} +- {e:.4f}'))
 
     whole = [k for k in S if k[2] == 'all']
     for k in whole:
