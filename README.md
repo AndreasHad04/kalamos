@@ -1,6 +1,6 @@
 # KALAMOS, an ink reader for flat sheets
 
-KALAMOS reads ink on flattened sheets of the Herculaneum scrolls. It takes a mesh and a scan, from your disk or straight from the server of the Vesuvius Challenge, and writes the ink map. One command, on a CUDA card, on a Mac or on a plain processor. On scrolls that are new to all of them the larger of its two nets reads about as well as Studio and Reader V5, the small one a little less well and faster. So pick by speed and licence, and read your own sheet with more than one of them.
+KALAMOS reads ink on flattened sheets of the Herculaneum scrolls. It takes a mesh and a scan, from your disk or straight from the server of the Vesuvius Challenge, and writes the ink map. One command, on a CUDA card, on a Mac or on a plain processor. On scrolls that are new to all of them the larger of its two nets reads about as well as [Studio](https://huggingface.co/paranke/vesuvius-studio-multiscroll-cpt-20261023) by Priyank Aranke and [Reader V5](https://huggingface.co/domenicor046/reader-v5) by KLAVIS, the small one a little less well and faster. Thanks to both for putting their nets out. So pick by speed and licence, and read your own sheet with more than one of them.
 
 * **KALAMOS S** is the small net. Code and weights are MIT and nothing in it has seen a reserved top third, so it is clean for every use. It reads 263 cm² a minute on one RTX PRO 6000.
 * **KALAMOS L** is S with a 3D net beside it, 69 cm² a minute. The 3D net grew out of Studio by Priyank Aranke, its weights are CC BY-NC 4.0. **A part of them was trained on the reserved top thirds of eight prize scrolls. By the rules of the 3D Ink Detection Prize nobody may use it in an entry there, and no labels for an entry may come from it.** Why it is in there: I compete for that prize too. A net of the same kind without that part is in my own entry and comes out with it by 10 January 2027.
@@ -22,8 +22,8 @@ Every row is one change and what it does to the area under the ROC curve (1 is p
 | | new scrolls | known scrolls | kept |
 |---|---|---|---|
 | **The small net** | | | |
-| two public nets of different build read together, against [argus-v3-ik-clean](https://huggingface.co/l1t-w1n/argus-v3-ik-clean) alone | +0.006 ± 0.002 | +0.009 ± 0.001 | yes |
-| the same, against [Rectina m6](https://huggingface.co/evilaliv3/rectina) alone | +0.004 ± 0.004 | +0.003 ± 0.001 | yes |
+| two public nets of different build read together, against one of them alone | +0.006 ± 0.002 | +0.009 ± 0.001 | yes |
+| the same, against the other one alone | +0.004 ± 0.004 | +0.003 ± 0.001 | yes |
 | both trained on with the data below | +0.003 ± 0.004 | +0.008 ± 0.003 | no |
 | the average of their weights before and after that training | +0.002 ± 0.002 | +0.007 ± 0.001 | yes, this is S |
 | **The 3D net, from Studio** | | | |
@@ -46,7 +46,7 @@ The program does not look for the right depth by itself. I tried three ways: the
 
 ## What came out
 
-KALAMOS S has 0.832 ± 0.016 on the new scrolls and 0.875 ± 0.008 on the known ones, KALAMOS L 0.859 ± 0.016 and 0.894 ± 0.004. The other readers on the same pages stand under [Test your own reader](#test-your-own-reader).
+KALAMOS S has 0.832 ± 0.016 on the new scrolls and 0.875 ± 0.008 on the known ones, KALAMOS L 0.859 ± 0.016 and 0.894 ± 0.004. The grey of the scan itself, without any net, has 0.495 ± 0.007 on the new ones, that is a coin. The single scrolls stand under [Test your own reader](#test-your-own-reader).
 
 ## How I measured
 
@@ -63,10 +63,15 @@ The blank papyrus below is measured with a test by somebody else, [OneSheet Benc
 
 ## Where it goes wrong
 
+![30 places drawn by lot, the scan beside the map of KALAMOS L, every fault circled](pictures/by_lot.jpg)
+
+*30 places of about 1 cm on the three new scrolls, drawn by lot. Red: a mark where the label has nothing. Blue: a stroke of the label that the map does not show. Pale in the scan: papyrus nobody has judged, a mark is only circled there when something in the scan can be seen under it.*
+
+* **Of 50 letters on these places 17 come out whole,** 26 broken and 7 not at all. 41 strokes of 1 mm or more are missing. 81 marks stand where the label has nothing, 43 of them on a crack or a hole in the papyrus, 2 at its edge, 1 on a fibre. Under the other 35 nothing can be seen in the scan, three of those look like a letter nobody drew. Whole means that the shape can be told without the label. The places were looked at one by one and enlarged, the scan beside the map of L. The rule and the draw were fixed before, the marks were closed before any score of these places was known. It was one pass, nobody has repeated it ([every mark with its position](exam/by_lot.json)).
 * **It calls blank papyrus ink.** Set so that 80% of the ink is found, KALAMOS L marks 14.2% of the blank papyrus of PHerc. 0841 and KALAMOS S 16.2%, on PHerc. 1447 it is 27.4% and 33.1%. Studio, which the 3D net of L started from, had PHerc. 0841 in its training, so the 14.2% of L is not a clean number there. S and the nets it was made from have not seen that scroll, and nothing in KALAMOS has seen PHerc. 1447.
 * **It needs a mesh that lies on the sheet.** Where the mesh leaves it, the map shows the neighbour or nothing, and a few voxels count: one page of PHerc. 0306B goes from 0.69 to 0.78 when it is read two voxels deeper. Where you are not sure, read several depths and look (`--depth`).
 * **A mesh can lie either way round.** Most show the text as one reads it, some as in a mirror, and there the text lies on the other side of the sheet. On the wrong side L falls from 0.859 to 0.575 on the new scrolls. So when you see no letters, try `--side both` before anything else.
-* **It knows no Greek.** Strokes can be missing, and a dark fibre can look like a stroke. Look at the scan before you read a letter.
+* **It knows no Greek.** Strokes can be missing, and a crack or a hole in the papyrus can look like a stroke. Look at the scan before you read a letter.
 * **It is made for scans of 8 to 9.4 µm.** Finer scans have to be read at a coarser level.
 
 ## Use it
@@ -96,27 +101,28 @@ kalamos $B/segments/20260928183144-w060/mesh/20260928183144-on-20250521151220-8.
 
 ## Test your own reader
 
-The test pages are in the [release](https://github.com/AndreasHad04/kalamos/releases/tag/v1.0): the scan along every sheet, the labels, the maps of the other readers, 5.4 GB for all, one zip a scroll. Fetch them, write one map per page with your reader and run
+The test pages are in the [release](https://github.com/AndreasHad04/kalamos/releases/tag/v1.0): the scan along every sheet, the labels, maps of three published readers, 5.4 GB for all, one zip a scroll. Fetch them, write one map per page with your reader and run
 
 ```
 python exam/get.py PACK                 # or only one scroll: python exam/get.py PACK PHerc1447
-python exam/score.py PACK reader_v5=PACK/maps/reader_v5 mine=my_maps
+python exam/read.py PACK kalamos_l      # the maps of KALAMOS L, with --net S those of the small net
+python exam/score.py PACK kalamos_l=kalamos_l mine=my_maps
 ```
 
-`exam/read.py PACK OUT` makes the maps of KALAMOS again. All readers on the same pages:
+`exam/score.py` takes any reader, so you can put yours or any published one beside it on the same pages. What KALAMOS gets there:
 
-| | [Reader V5](https://huggingface.co/domenicor046/reader-v5) | [OpenReader V5](https://huggingface.co/LeeXiangNO1/trigeo-ink-3d) | [Studio](https://huggingface.co/paranke/vesuvius-studio-multiscroll-cpt-20261023) | KALAMOS S | KALAMOS L |
-|---|---|---|---|---|---|
-| new scrolls, mean of the three | 0.848 ± 0.016 | 0.771 ± 0.019 | 0.851 ± 0.018 | 0.832 ± 0.016 | 0.859 ± 0.016 |
-| PHerc. 1447, two sheets in three volumes | 0.846 ± 0.021 | 0.760 ± 0.028 | 0.842 ± 0.021 | 0.830 ± 0.019 | 0.851 ± 0.020 |
-| PHerc. 0306B, 14 pieces | 0.798 ± 0.039 | 0.784 ± 0.036 | 0.793 ± 0.047 | 0.804 ± 0.036 | 0.821 ± 0.040 |
-| PHerc. 0846B, 5 pieces | 0.900 ± 0.018 | 0.769 ± 0.034 | 0.918 ± 0.014 | 0.861 ± 0.024 | 0.905 ± 0.018 |
-| PHerc. 0841, known to Studio and so to L | 0.894 ± 0.011 | 0.775 ± 0.015 | 0.927 ± 0.010 | 0.907 ± 0.011 | 0.930 ± 0.010 |
-| sheets of scrolls they know (PHerc. 0009B, 0343P, 0139) | 0.850 ± 0.005 | 0.751 ± 0.011 | 0.875 ± 0.005 | 0.875 ± 0.008 | 0.894 ± 0.004 |
-| cm² a minute on one RTX PRO 6000, the nets alone | 48 | 25 |  | 263 | 69 |
-| licence of the weights | CC BY-NC | MIT | CC BY-NC | MIT | CC BY-NC |
+| | grey of the scan | KALAMOS S | KALAMOS L |
+|---|---|---|---|
+| new scrolls, mean of the three | 0.495 ± 0.007 | 0.832 ± 0.016 | 0.859 ± 0.016 |
+| PHerc. 1447, two sheets in three volumes | 0.492 ± 0.007 | 0.830 ± 0.019 | 0.851 ± 0.020 |
+| PHerc. 0306B, 14 pieces | 0.498 ± 0.016 | 0.804 ± 0.036 | 0.821 ± 0.040 |
+| PHerc. 0846B, 5 pieces | 0.494 ± 0.013 | 0.861 ± 0.024 | 0.905 ± 0.018 |
+| PHerc. 0841, known to Studio and so to L | 0.512 ± 0.010 | 0.907 ± 0.011 | 0.930 ± 0.010 |
+| sheets of scrolls they know (PHerc. 0009B, 0343P, 0139) | 0.547 ± 0.010 | 0.875 ± 0.008 | 0.894 ± 0.004 |
+| cm² a minute on one RTX PRO 6000, the nets alone |  | 263 | 69 |
+| licence of the weights |  | MIT | CC BY-NC |
 
-Differences below the error bar mean nothing. The script also gives the error of each difference, it is smaller, because all readers see the same pages. OpenReader V5 is the net with one channel, in windows of 512 pixels, and it learned from a part of PHerc. 0306B. If you find a mistake in the test, tell me.
+Differences below the error bar mean nothing. The script also gives the error of each difference, it is smaller, because all readers see the same pages. Grey of the scan is the middle layer as it is, scored like a map. If you find a mistake in the test, tell me.
 
 ## What it learned from
 

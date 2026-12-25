@@ -1,0 +1,1556 @@
+{
+ "rule_sha256": "f609abc0848713a031e0deac3a51d648e6650eeac9291bacfdee1b85cdeb14e3",
+ "seed": 20261225,
+ "net": "KALAMOS L, release v1.0",
+ "total": {
+  "places": 30,
+  "letters": 50,
+  "whole": 17,
+  "broken": 26,
+  "missed_letters": 7,
+  "missed_strokes": 41,
+  "invented": 81,
+  "invented_crack": 43,
+  "invented_fibre": 1,
+  "invented_edge": 2,
+  "invented_none": 35,
+  "invented_faint": 16,
+  "looks_like_a_letter": 3
+ },
+ "places": [
+  {
+   "place": 1,
+   "page": "PHerc0306B_HL-20261104000001-6_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [],
+   "missed": [],
+   "invented": [
+    {
+     "x": 2.7,
+     "y": 6.5,
+     "mm": 1.8,
+     "cause": "crack"
+    },
+    {
+     "x": 2.8,
+     "y": 8.5,
+     "mm": 1.1,
+     "cause": "crack"
+    },
+    {
+     "x": 5.0,
+     "y": 8.7,
+     "mm": 1.3,
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "place": 2,
+   "page": "PHerc0306B_HL-20261104000001-9_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [],
+   "missed": [],
+   "invented": [
+    {
+     "x": 5.4,
+     "y": 2.4,
+     "mm": 1.5,
+     "cause": "none"
+    },
+    {
+     "x": 6.4,
+     "y": 3.2,
+     "mm": 1.0,
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "place": 3,
+   "page": "PHerc1447_w060_vct",
+   "row": 0,
+   "col": 2,
+   "top": 0,
+   "left": 1965,
+   "um": 8.64,
+   "shape": [
+    1134,
+    983
+   ],
+   "papyrus": 0.997,
+   "letters": [
+    {
+     "x": 0.8,
+     "y": 3.2,
+     "state": "missed"
+    },
+    {
+     "x": 4.8,
+     "y": 3.6,
+     "state": "broken"
+    }
+   ],
+   "missed": [
+    {
+     "x": 2.7,
+     "y": 3.6,
+     "mm": 6.0
+    },
+    {
+     "x": 1.9,
+     "y": 2.1,
+     "mm": 1.6
+    },
+    {
+     "x": 0.2,
+     "y": 4.0,
+     "mm": 2.0
+    },
+    {
+     "x": 5.0,
+     "y": 3.0,
+     "mm": 4.0
+    }
+   ],
+   "invented": [
+    {
+     "x": 2.6,
+     "y": 4.2,
+     "mm": 2.4,
+     "cause": "crack",
+     "note": "faint"
+    }
+   ]
+  },
+  {
+   "place": 4,
+   "page": "PHerc1447_w058_vct",
+   "row": 0,
+   "col": 2,
+   "top": 0,
+   "left": 2597,
+   "um": 8.64,
+   "shape": [
+    1588,
+    1299
+   ],
+   "papyrus": 0.962,
+   "letters": [
+    {
+     "x": 2.8,
+     "y": 3.6,
+     "state": "whole"
+    },
+    {
+     "x": 7.6,
+     "y": 4.2,
+     "state": "broken"
+    }
+   ],
+   "missed": [
+    {
+     "x": 2.2,
+     "y": 1.7,
+     "mm": 1.9
+    },
+    {
+     "x": 7.6,
+     "y": 4.5,
+     "mm": 3.2
+    },
+    {
+     "x": 9.8,
+     "y": 3.7,
+     "mm": 1.6
+    }
+   ],
+   "invented": [
+    {
+     "x": 2.0,
+     "y": 2.4,
+     "mm": 1.6,
+     "cause": "crack"
+    },
+    {
+     "x": 4.0,
+     "y": 1.6,
+     "mm": 1.2,
+     "cause": "none"
+    },
+    {
+     "x": 6.3,
+     "y": 6.3,
+     "mm": 1.2,
+     "cause": "none",
+     "note": "faint"
+    },
+    {
+     "x": 3.4,
+     "y": 8.5,
+     "mm": 1.0,
+     "cause": "crack"
+    },
+    {
+     "x": 2.9,
+     "y": 10.0,
+     "mm": 1.9,
+     "cause": "crack"
+    },
+    {
+     "x": 1.1,
+     "y": 9.9,
+     "mm": 2.0,
+     "cause": "crack"
+    },
+    {
+     "x": 9.0,
+     "y": 8.5,
+     "mm": 1.0,
+     "cause": "crack"
+    },
+    {
+     "x": 10.6,
+     "y": 11.5,
+     "mm": 1.2,
+     "cause": "edge"
+    }
+   ]
+  },
+  {
+   "place": 5,
+   "page": "PHerc0306B_HL-20261104000001-13_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [],
+   "missed": [],
+   "invented": [
+    {
+     "x": 7.8,
+     "y": 7.5,
+     "mm": 2.4,
+     "cause": "crack",
+     "note": "faint"
+    }
+   ]
+  },
+  {
+   "place": 6,
+   "page": "PHerc0306B_HL-20261104000001-8_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [],
+   "missed": [],
+   "invented": [
+    {
+     "x": 6.4,
+     "y": 4.45,
+     "mm": 1.2,
+     "cause": "crack"
+    },
+    {
+     "x": 6.6,
+     "y": 3.1,
+     "mm": 1.1,
+     "cause": "crack"
+    },
+    {
+     "x": 6.9,
+     "y": 2.4,
+     "mm": 1.3,
+     "cause": "none",
+     "note": "faint"
+    },
+    {
+     "x": 8.5,
+     "y": 2.8,
+     "mm": 1.7,
+     "cause": "none"
+    },
+    {
+     "x": 6.3,
+     "y": 7.5,
+     "mm": 1.8,
+     "cause": "crack"
+    },
+    {
+     "x": 3.3,
+     "y": 7.5,
+     "mm": 1.0,
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "place": 7,
+   "page": "PHerc1447_w060_vct",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1134,
+    982
+   ],
+   "papyrus": 1.0,
+   "letters": [],
+   "missed": [],
+   "invented": [
+    {
+     "x": 4.95,
+     "y": 1.0,
+     "mm": 1.9,
+     "cause": "crack"
+    }
+   ]
+  },
+  {
+   "place": 8,
+   "page": "PHerc1447_w060_vct",
+   "row": 2,
+   "col": 1,
+   "top": 2269,
+   "left": 982,
+   "um": 8.64,
+   "shape": [
+    1135,
+    983
+   ],
+   "papyrus": 1.0,
+   "letters": [
+    {
+     "x": 5.0,
+     "y": 1.6,
+     "state": "broken"
+    },
+    {
+     "x": 3.0,
+     "y": 6.6,
+     "state": "broken"
+    }
+   ],
+   "missed": [
+    {
+     "x": 3.9,
+     "y": 1.6,
+     "mm": 1.6
+    },
+    {
+     "x": 3.0,
+     "y": 5.5,
+     "mm": 3.5
+    },
+    {
+     "x": 3.9,
+     "y": 6.3,
+     "mm": 1.4
+    }
+   ],
+   "invented": [
+    {
+     "x": 1.2,
+     "y": 8.1,
+     "mm": 1.2,
+     "cause": "none",
+     "note": "faint"
+    },
+    {
+     "x": 4.4,
+     "y": 8.9,
+     "mm": 1.3,
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "place": 9,
+   "page": "PHerc0306B_HL-20261104000001-0_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [
+    {
+     "x": 0.6,
+     "y": 4.8,
+     "state": "whole"
+    },
+    {
+     "x": 2.2,
+     "y": 4.8,
+     "state": "broken"
+    },
+    {
+     "x": 4.8,
+     "y": 4.2,
+     "state": "broken"
+    },
+    {
+     "x": 7.1,
+     "y": 4.8,
+     "state": "whole"
+    }
+   ],
+   "missed": [
+    {
+     "x": 4.1,
+     "y": 4.5,
+     "mm": 2.7
+    }
+   ],
+   "invented": [
+    {
+     "x": 2.7,
+     "y": 0.9,
+     "mm": 1.2,
+     "cause": "none"
+    },
+    {
+     "x": 7.9,
+     "y": 1.7,
+     "mm": 1.0,
+     "cause": "none",
+     "note": "faint"
+    },
+    {
+     "x": 0.6,
+     "y": 7.7,
+     "mm": 1.2,
+     "cause": "crack"
+    },
+    {
+     "x": 0.4,
+     "y": 8.5,
+     "mm": 1.0,
+     "cause": "crack"
+    },
+    {
+     "x": 2.7,
+     "y": 8.5,
+     "mm": 2.6,
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "place": 10,
+   "page": "PHerc0306B_HL-20261104000001-12_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 0.857,
+   "letters": [],
+   "missed": [],
+   "invented": [
+    {
+     "x": 5.6,
+     "y": 1.85,
+     "mm": 1.0,
+     "cause": "none"
+    },
+    {
+     "x": 7.6,
+     "y": 7.7,
+     "mm": 1.5,
+     "cause": "crack"
+    },
+    {
+     "x": 0.9,
+     "y": 1.0,
+     "mm": 1.2,
+     "cause": "edge"
+    },
+    {
+     "x": 2.8,
+     "y": 1.45,
+     "mm": 1.2,
+     "cause": "crack"
+    }
+   ]
+  },
+  {
+   "place": 11,
+   "page": "PHerc1447_w058_vct",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1588,
+    1298
+   ],
+   "papyrus": 0.897,
+   "letters": [
+    {
+     "x": 2.4,
+     "y": 5.0,
+     "state": "broken"
+    },
+    {
+     "x": 7.0,
+     "y": 4.7,
+     "state": "whole"
+    },
+    {
+     "x": 10.0,
+     "y": 4.5,
+     "state": "broken"
+    }
+   ],
+   "missed": [
+    {
+     "x": 1.8,
+     "y": 3.5,
+     "mm": 4.0
+    },
+    {
+     "x": 2.8,
+     "y": 4.6,
+     "mm": 2.0
+    }
+   ],
+   "invented": [
+    {
+     "x": 3.75,
+     "y": 5.0,
+     "mm": 1.9,
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "place": 12,
+   "page": "PHerc0846B_HL-20261118030001-0_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 9.362,
+   "shape": [
+    704,
+    1024
+   ],
+   "papyrus": 0.895,
+   "letters": [
+    {
+     "x": 2.9,
+     "y": 3.8,
+     "state": "broken"
+    },
+    {
+     "x": 5.9,
+     "y": 3.6,
+     "state": "whole"
+    }
+   ],
+   "missed": [
+    {
+     "x": 2.8,
+     "y": 4.1,
+     "mm": 1.7
+    }
+   ],
+   "invented": [
+    {
+     "x": 7.6,
+     "y": 2.6,
+     "mm": 1.0,
+     "cause": "crack"
+    },
+    {
+     "x": 9.1,
+     "y": 3.6,
+     "mm": 2.4,
+     "cause": "none",
+     "note": "looks like a letter nobody drew"
+    }
+   ]
+  },
+  {
+   "place": 13,
+   "page": "PHerc0846B_HL-20261118030002-2_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 9.362,
+   "shape": [
+    724,
+    1024
+   ],
+   "papyrus": 0.683,
+   "letters": [
+    {
+     "x": 5.4,
+     "y": 3.0,
+     "state": "whole"
+    }
+   ],
+   "missed": [],
+   "invented": []
+  },
+  {
+   "place": 14,
+   "page": "PHerc0306B_HL-20261104000001-1_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [
+    {
+     "x": 1.0,
+     "y": 2.4,
+     "state": "broken"
+    },
+    {
+     "x": 2.7,
+     "y": 2.3,
+     "state": "whole"
+    },
+    {
+     "x": 4.6,
+     "y": 2.8,
+     "state": "broken"
+    },
+    {
+     "x": 6.6,
+     "y": 2.1,
+     "state": "missed"
+    }
+   ],
+   "missed": [
+    {
+     "x": 4.05,
+     "y": 3.6,
+     "mm": 3.7
+    },
+    {
+     "x": 5.2,
+     "y": 2.3,
+     "mm": 2.5
+    },
+    {
+     "x": 6.4,
+     "y": 2.2,
+     "mm": 3.5
+    }
+   ],
+   "invented": [
+    {
+     "x": 1.4,
+     "y": 4.8,
+     "mm": 1.3,
+     "cause": "crack"
+    },
+    {
+     "x": 8.3,
+     "y": 7.1,
+     "mm": 1.1,
+     "cause": "none"
+    },
+    {
+     "x": 6.9,
+     "y": 8.0,
+     "mm": 1.4,
+     "cause": "fibre",
+     "note": "faint"
+    }
+   ]
+  },
+  {
+   "place": 15,
+   "page": "PHerc1447_w060_vct",
+   "row": 2,
+   "col": 2,
+   "top": 2269,
+   "left": 1965,
+   "um": 8.64,
+   "shape": [
+    1135,
+    983
+   ],
+   "papyrus": 1.0,
+   "letters": [],
+   "missed": [],
+   "invented": [
+    {
+     "x": 8.0,
+     "y": 9.2,
+     "mm": 1.0,
+     "cause": "crack"
+    }
+   ]
+  },
+  {
+   "place": 16,
+   "page": "PHerc0306B_HL-20261104000001-4_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [
+    {
+     "x": 5.9,
+     "y": 3.3,
+     "state": "broken"
+    },
+    {
+     "x": 5.5,
+     "y": 7.2,
+     "state": "missed"
+    }
+   ],
+   "missed": [
+    {
+     "x": 4.95,
+     "y": 3.5,
+     "mm": 1.7
+    },
+    {
+     "x": 4.6,
+     "y": 7.2,
+     "mm": 2.1
+    },
+    {
+     "x": 5.5,
+     "y": 7.2,
+     "mm": 2.5
+    },
+    {
+     "x": 6.75,
+     "y": 7.0,
+     "mm": 1.8
+    }
+   ],
+   "invented": [
+    {
+     "x": 0.45,
+     "y": 0.6,
+     "mm": 1.0,
+     "cause": "none"
+    },
+    {
+     "x": 4.95,
+     "y": 1.0,
+     "mm": 1.0,
+     "cause": "crack"
+    },
+    {
+     "x": 8.1,
+     "y": 7.9,
+     "mm": 1.6,
+     "cause": "none"
+    },
+    {
+     "x": 8.15,
+     "y": 1.9,
+     "mm": 1.3,
+     "cause": "none",
+     "note": "faint"
+    },
+    {
+     "x": 4.85,
+     "y": 5.5,
+     "mm": 1.4,
+     "cause": "none",
+     "note": "faint"
+    }
+   ]
+  },
+  {
+   "place": 17,
+   "page": "PHerc1447_w060_vct",
+   "row": 1,
+   "col": 2,
+   "top": 1134,
+   "left": 1965,
+   "um": 8.64,
+   "shape": [
+    1135,
+    983
+   ],
+   "papyrus": 1.0,
+   "letters": [
+    {
+     "x": 2.4,
+     "y": 0.9,
+     "state": "whole"
+    },
+    {
+     "x": 6.0,
+     "y": 0.9,
+     "state": "broken"
+    }
+   ],
+   "missed": [],
+   "invented": [
+    {
+     "x": 7.6,
+     "y": 2.6,
+     "mm": 1.4,
+     "cause": "crack"
+    },
+    {
+     "x": 8.1,
+     "y": 5.55,
+     "mm": 1.0,
+     "cause": "crack"
+    },
+    {
+     "x": 7.6,
+     "y": 8.6,
+     "mm": 1.0,
+     "cause": "crack"
+    }
+   ]
+  },
+  {
+   "place": 18,
+   "page": "PHerc0846B_HL-20261118030002-0_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 9.362,
+   "shape": [
+    724,
+    1024
+   ],
+   "papyrus": 0.862,
+   "letters": [
+    {
+     "x": 1.1,
+     "y": 2.3,
+     "state": "broken"
+    },
+    {
+     "x": 3.9,
+     "y": 2.5,
+     "state": "broken"
+    },
+    {
+     "x": 7.4,
+     "y": 3.0,
+     "state": "broken"
+    }
+   ],
+   "missed": [
+    {
+     "x": 1.1,
+     "y": 3.1,
+     "mm": 2.3
+    },
+    {
+     "x": 3.9,
+     "y": 3.6,
+     "mm": 2.0
+    }
+   ],
+   "invented": [
+    {
+     "x": 2.6,
+     "y": 1.45,
+     "mm": 1.1,
+     "cause": "none"
+    },
+    {
+     "x": 3.65,
+     "y": 4.3,
+     "mm": 1.1,
+     "cause": "none",
+     "note": "faint"
+    }
+   ]
+  },
+  {
+   "place": 19,
+   "page": "PHerc1447_w060_vct",
+   "row": 0,
+   "col": 1,
+   "top": 0,
+   "left": 982,
+   "um": 8.64,
+   "shape": [
+    1134,
+    983
+   ],
+   "papyrus": 1.0,
+   "letters": [
+    {
+     "x": 3.8,
+     "y": 3.1,
+     "state": "broken"
+    },
+    {
+     "x": 6.4,
+     "y": 3.0,
+     "state": "missed"
+    }
+   ],
+   "missed": [
+    {
+     "x": 3.5,
+     "y": 3.2,
+     "mm": 3.5
+    },
+    {
+     "x": 4.4,
+     "y": 2.3,
+     "mm": 1.2
+    },
+    {
+     "x": 5.7,
+     "y": 3.0,
+     "mm": 8.0
+    }
+   ],
+   "invented": [
+    {
+     "x": 2.3,
+     "y": 4.6,
+     "mm": 1.5,
+     "cause": "crack",
+     "note": "faint"
+    }
+   ]
+  },
+  {
+   "place": 20,
+   "page": "PHerc0306B_HL-20261104000001-7_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [],
+   "missed": [],
+   "invented": [
+    {
+     "x": 0.4,
+     "y": 1.6,
+     "mm": 1.2,
+     "cause": "crack"
+    },
+    {
+     "x": 1.75,
+     "y": 1.2,
+     "mm": 1.1,
+     "cause": "crack"
+    },
+    {
+     "x": 4.4,
+     "y": 1.2,
+     "mm": 1.2,
+     "cause": "none"
+    },
+    {
+     "x": 5.4,
+     "y": 1.0,
+     "mm": 1.0,
+     "cause": "none"
+    },
+    {
+     "x": 5.6,
+     "y": 1.85,
+     "mm": 1.0,
+     "cause": "none",
+     "note": "faint"
+    },
+    {
+     "x": 7.9,
+     "y": 1.05,
+     "mm": 1.4,
+     "cause": "crack"
+    },
+    {
+     "x": 7.55,
+     "y": 4.4,
+     "mm": 1.1,
+     "cause": "crack"
+    },
+    {
+     "x": 1.7,
+     "y": 3.55,
+     "mm": 1.0,
+     "cause": "none",
+     "note": "faint"
+    },
+    {
+     "x": 4.35,
+     "y": 5.55,
+     "mm": 1.0,
+     "cause": "crack",
+     "note": "faint"
+    }
+   ]
+  },
+  {
+   "place": 21,
+   "page": "PHerc0306B_HL-20261104000001-10_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [],
+   "missed": [],
+   "invented": [
+    {
+     "x": 8.1,
+     "y": 4.7,
+     "mm": 1.7,
+     "cause": "crack"
+    },
+    {
+     "x": 7.5,
+     "y": 6.45,
+     "mm": 1.0,
+     "cause": "crack"
+    },
+    {
+     "x": 6.4,
+     "y": 3.2,
+     "mm": 1.6,
+     "cause": "crack",
+     "note": "faint"
+    },
+    {
+     "x": 5.2,
+     "y": 5.0,
+     "mm": 2.0,
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "place": 22,
+   "page": "PHerc1447_w058_vct",
+   "row": 0,
+   "col": 1,
+   "top": 0,
+   "left": 1298,
+   "um": 8.64,
+   "shape": [
+    1588,
+    1299
+   ],
+   "papyrus": 0.985,
+   "letters": [
+    {
+     "x": 1.0,
+     "y": 4.2,
+     "state": "broken"
+    },
+    {
+     "x": 3.9,
+     "y": 4.4,
+     "state": "whole"
+    },
+    {
+     "x": 9.0,
+     "y": 4.2,
+     "state": "whole"
+    },
+    {
+     "x": 0.8,
+     "y": 11.0,
+     "state": "whole"
+    },
+    {
+     "x": 7.8,
+     "y": 10.6,
+     "state": "broken"
+    }
+   ],
+   "missed": [
+    {
+     "x": 1.1,
+     "y": 4.5,
+     "mm": 2.1
+    },
+    {
+     "x": 7.3,
+     "y": 10.7,
+     "mm": 2.0
+    },
+    {
+     "x": 7.5,
+     "y": 8.8,
+     "mm": 1.2
+    }
+   ],
+   "invented": [
+    {
+     "x": 4.6,
+     "y": 2.8,
+     "mm": 1.5,
+     "cause": "none"
+    },
+    {
+     "x": 3.9,
+     "y": 1.4,
+     "mm": 2.0,
+     "cause": "none",
+     "note": "faint"
+    },
+    {
+     "x": 5.1,
+     "y": 6.8,
+     "mm": 2.2,
+     "cause": "none"
+    },
+    {
+     "x": 10.5,
+     "y": 7.05,
+     "mm": 1.1,
+     "cause": "crack"
+    }
+   ]
+  },
+  {
+   "place": 23,
+   "page": "PHerc1447_w060_vct",
+   "row": 1,
+   "col": 0,
+   "top": 1134,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1135,
+    982
+   ],
+   "papyrus": 1.0,
+   "letters": [
+    {
+     "x": 7.2,
+     "y": 1.3,
+     "state": "broken"
+    }
+   ],
+   "missed": [
+    {
+     "x": 8.0,
+     "y": 0.7,
+     "mm": 2.0
+    }
+   ],
+   "invented": []
+  },
+  {
+   "place": 24,
+   "page": "PHerc0306B_HL-20261104000001-3_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [
+    {
+     "x": 2.1,
+     "y": 5.2,
+     "state": "whole"
+    },
+    {
+     "x": 4.6,
+     "y": 4.8,
+     "state": "whole"
+    }
+   ],
+   "missed": [],
+   "invented": [
+    {
+     "x": 5.95,
+     "y": 7.8,
+     "mm": 1.1,
+     "cause": "crack"
+    }
+   ]
+  },
+  {
+   "place": 25,
+   "page": "PHerc0846B_HL-20261118030002-1_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 9.362,
+   "shape": [
+    724,
+    1024
+   ],
+   "papyrus": 0.827,
+   "letters": [
+    {
+     "x": 4.2,
+     "y": 2.2,
+     "state": "whole"
+    }
+   ],
+   "missed": [
+    {
+     "x": 4.3,
+     "y": 2.5,
+     "mm": 1.4
+    }
+   ],
+   "invented": [
+    {
+     "x": 8.0,
+     "y": 2.0,
+     "mm": 3.0,
+     "cause": "none",
+     "note": "looks like a letter nobody drew"
+    }
+   ]
+  },
+  {
+   "place": 26,
+   "page": "PHerc0306B_HL-20261104000001-11_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [],
+   "missed": [],
+   "invented": [
+    {
+     "x": 2.55,
+     "y": 4.7,
+     "mm": 1.0,
+     "cause": "crack"
+    },
+    {
+     "x": 3.6,
+     "y": 5.4,
+     "mm": 1.8,
+     "cause": "crack"
+    },
+    {
+     "x": 4.4,
+     "y": 1.5,
+     "mm": 2.0,
+     "cause": "crack"
+    }
+   ]
+  },
+  {
+   "place": 27,
+   "page": "PHerc1447_w060_vct",
+   "row": 2,
+   "col": 0,
+   "top": 2269,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1135,
+    982
+   ],
+   "papyrus": 1.0,
+   "letters": [
+    {
+     "x": 3.0,
+     "y": 2.7,
+     "state": "broken"
+    },
+    {
+     "x": 7.0,
+     "y": 2.2,
+     "state": "whole"
+    }
+   ],
+   "missed": [
+    {
+     "x": 2.9,
+     "y": 2.2,
+     "mm": 4.3
+    }
+   ],
+   "invented": [
+    {
+     "x": 5.8,
+     "y": 8.15,
+     "mm": 1.0,
+     "cause": "crack"
+    }
+   ]
+  },
+  {
+   "place": 28,
+   "page": "PHerc0846B_HL-20261118030001-1_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 9.362,
+   "shape": [
+    704,
+    1024
+   ],
+   "papyrus": 0.671,
+   "letters": [
+    {
+     "x": 2.9,
+     "y": 3.2,
+     "state": "whole"
+    },
+    {
+     "x": 5.6,
+     "y": 3.1,
+     "state": "whole"
+    },
+    {
+     "x": 7.9,
+     "y": 3.0,
+     "state": "broken"
+    }
+   ],
+   "missed": [],
+   "invented": [
+    {
+     "x": 0.8,
+     "y": 3.4,
+     "mm": 2.8,
+     "cause": "none",
+     "note": "looks like a letter nobody drew"
+    }
+   ]
+  },
+  {
+   "place": 29,
+   "page": "PHerc1447_w060_vct",
+   "row": 1,
+   "col": 1,
+   "top": 1134,
+   "left": 982,
+   "um": 8.64,
+   "shape": [
+    1135,
+    983
+   ],
+   "papyrus": 1.0,
+   "letters": [
+    {
+     "x": 7.5,
+     "y": 1.2,
+     "state": "broken"
+    }
+   ],
+   "missed": [
+    {
+     "x": 6.8,
+     "y": 0.5,
+     "mm": 1.7
+    }
+   ],
+   "invented": [
+    {
+     "x": 6.05,
+     "y": 7.8,
+     "mm": 1.0,
+     "cause": "crack"
+    },
+    {
+     "x": 4.8,
+     "y": 4.7,
+     "mm": 1.3,
+     "cause": "crack"
+    }
+   ]
+  },
+  {
+   "place": 30,
+   "page": "PHerc0306B_HL-20261104000001-2_old",
+   "row": 0,
+   "col": 0,
+   "top": 0,
+   "left": 0,
+   "um": 8.64,
+   "shape": [
+    1024,
+    1024
+   ],
+   "papyrus": 1.0,
+   "letters": [
+    {
+     "x": 2.2,
+     "y": 2.3,
+     "state": "broken"
+    },
+    {
+     "x": 7.1,
+     "y": 2.3,
+     "state": "missed"
+    },
+    {
+     "x": 8.3,
+     "y": 1.8,
+     "state": "broken"
+    },
+    {
+     "x": 1.1,
+     "y": 6.0,
+     "state": "missed"
+    },
+    {
+     "x": 2.7,
+     "y": 6.2,
+     "state": "missed"
+    },
+    {
+     "x": 4.7,
+     "y": 6.1,
+     "state": "broken"
+    }
+   ],
+   "missed": [
+    {
+     "x": 2.9,
+     "y": 2.2,
+     "mm": 2.0
+    },
+    {
+     "x": 6.9,
+     "y": 2.3,
+     "mm": 4.0
+    },
+    {
+     "x": 8.25,
+     "y": 1.6,
+     "mm": 1.9
+    },
+    {
+     "x": 0.8,
+     "y": 6.0,
+     "mm": 4.0
+    },
+    {
+     "x": 2.7,
+     "y": 6.2,
+     "mm": 2.8
+    },
+    {
+     "x": 4.1,
+     "y": 5.4,
+     "mm": 1.3
+    },
+    {
+     "x": 5.3,
+     "y": 5.4,
+     "mm": 1.5
+    },
+    {
+     "x": 4.7,
+     "y": 7.0,
+     "mm": 1.7
+    }
+   ],
+   "invented": [
+    {
+     "x": 3.55,
+     "y": 1.45,
+     "mm": 1.0,
+     "cause": "crack"
+    },
+    {
+     "x": 4.05,
+     "y": 7.1,
+     "mm": 1.0,
+     "cause": "crack"
+    },
+    {
+     "x": 6.5,
+     "y": 6.4,
+     "mm": 1.0,
+     "cause": "none"
+    },
+    {
+     "x": 8.6,
+     "y": 6.6,
+     "mm": 1.0,
+     "cause": "none"
+    }
+   ]
+  }
+ ]
+}
