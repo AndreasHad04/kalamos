@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KALAMOS, an ink reader for flat sheets</title>
+<meta name="description" content="Reads the ink on flattened sheets of the Herculaneum scrolls. 0.859 on three scrolls none of the readers learned from, Studio 0.851, Reader V5 0.848. Drag the line and compare.">
+<meta property="og:title" content="KALAMOS, an ink reader for flat sheets">
+<meta property="og:description" content="Reads the ink on flattened sheets of the Herculaneum scrolls. 0.859 on three scrolls none of the readers learned from, Studio 0.851, Reader V5 0.848. Drag the line and compare.">
+<meta property="og:image" content="https://andreashad04.github.io/kalamos/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://andreashad04.github.io/kalamos/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 29 24 4l4 3L10 30l-5 1z' fill='%23c9b48a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=8bc451be">
+</head>
+<body>
+<header>
+  <h1>KALAMOS</h1>
+  <p>an ink reader for flat sheets</p>
+  <a href="https://github.com/AndreasHad04/kalamos">Code</a>
+  <a href="https://github.com/AndreasHad04/kalamos/releases/tag/v1.0">Weights</a>
+  <a href="film/">Film</a>
+</header>
+<main>
+  <section id="look">
+    <div id="bar">
+      <div class="pick" id="pick-left" role="group" aria-label="Picture left of the line"></div>
+      <select id="sheet" aria-label="Sheet"></select>
+      <div class="pick" id="pick-right" role="group" aria-label="Picture right of the line"></div>
+    </div>
+    <div id="view">
+      <div id="stage"><img id="left" alt=""><img id="right" alt=""></div>
+      <div id="line" role="slider" tabindex="0" aria-label="Line between the two pictures" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span id="tag-left"></span><i></i><span id="tag-right"></span></div>
+      <div id="ruler"><i></i><span></span></div>
+      <div id="zoom"><button type="button" id="in" aria-label="Closer">+</button><button type="button" id="out" aria-label="Further away">&minus;</button><button type="button" id="whole">Whole sheet</button></div>
+      <div id="note" role="status"></div>
+      <noscript><p>The pictures need JavaScript. They are also in <a href="sheets/w058/">sheets/</a>.</p></noscript>
+    </div>
+    <p id="where"></p>
+  </section>
+  <aside>
+    <p class="lead">Give it a mesh and a scan, get the ink map. On three scrolls none of these readers learned from <b>KALAMOS L is 0.011 ± 0.009 ahead of Reader V5</b>. Drag the line and see for yourself.</p>
+    <table>
+      <thead><tr><th></th><th scope="col">Reader V5</th><th scope="col">Open<wbr>Reader V5</th><th scope="col">Studio</th><th scope="col" class=ours>S</th><th scope="col" class=ours>L</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Three new scrolls</th><td>0.848</td><td>0.771</td><td>0.851</td><td class=ours>0.832</td><td class=ours><b>0.859</b></td></tr>
+      <tr><th scope="row">PHerc. 1447 alone</th><td>0.846</td><td>0.760</td><td>0.842</td><td class=ours>0.830</td><td class=ours><b>0.851</b></td></tr>
+      <tr><th scope="row">Scrolls they know</th><td>0.850</td><td>0.751</td><td>0.875</td><td class=ours>0.875</td><td class=ours><b>0.894</b></td></tr>
+      <tr><th scope="row">Known letters read right</th><td>84.5%</td><td>63.3%</td><td>82.7%</td><td class=ours><b>87.2%</b></td><td class=ours>86.9%</td></tr>
+      <tr><th scope="row">Blank papyrus marked</th><td>14.8%</td><td>33.2%</td><td>13.8%</td><td class=ours>15.8%</td><td class=ours><b>12.3%</b></td></tr>
+      <tr><th scope="row">cm² a minute</th><td>48</td><td>25</td><td></td><td class=ours><b>263</b></td><td class=ours>69</td></tr>
+      <tr><th scope="row">Licence of the weights</th><td>NC</td><td>MIT</td><td>NC</td><td class=ours>MIT</td><td class=ours>NC</td></tr>
+      </tbody>
+    </table>
+    <div class="net">
+      <h2>KALAMOS L</h2>
+      <p class="stop">A part of its weights was trained on the reserved top thirds of eight prize scrolls. By the rules of the 3D Ink Detection Prize nobody may use it in an entry there, and no labels for an entry may come from it.</p>
+      <p>The 3D net, made from Studio by Priyank Aranke, together with S. CC BY-NC 4.0, 893 MB.</p>
+    </div>
+    <div class="net">
+      <h2>KALAMOS S</h2>
+      <p>Clean for every use: no reserved third in it, code and weights MIT. 276 MB, 263 cm² a minute on one RTX PRO 6000, Reader V5 48.</p>
+    </div>
+    <div class="run"><pre id="command">pip install git+https://github.com/AndreasHad04/kalamos
+kalamos SHEET SCAN ink.tif</pre><button type="button" id="copy">Copy</button></div>
+    <p class="get"><a href="https://github.com/AndreasHad04/kalamos">Code and guide</a> <a href="https://github.com/AndreasHad04/kalamos/releases/download/v1.0/kalamos_l.safetensors">L, 893 MB</a> <a href="https://github.com/AndreasHad04/kalamos/releases/download/v1.0/kalamos_s_a.safetensors">S a, 138 MB</a> <a href="https://github.com/AndreasHad04/kalamos/releases/download/v1.0/kalamos_s_b.safetensors">S b, 138 MB</a> <a href="https://github.com/AndreasHad04/kalamos/releases/tag/v1.0">105 test pages, 5.4 GB</a></p>
+    <p class="small">The first three rows are the area under the ROC curve: 1 is perfect, 0.5 is a coin. New scrolls: PHerc. 1447, 0306B, 0846B (OpenReader V5 knows a part of 0306B). Letters: 1,347 of PHerc. Paris 4. Blank papyrus: OneSheet Bench, at 80% of the ink found. NC is CC BY-NC 4.0. All maps are painted by one rule: paper colour where the reader is at its middle value for blank papyrus, black at its highest percent. Both sheets of PHerc. 1447 are whole, the two pieces are the ones closest to the average of their scroll. Scans and sheets: Vesuvius Challenge and EduceLab. Hand labels: Youssef Nader and Jeff Chen. The pictures are under CC BY-NC 4.0.</p>
+  </aside>
+</main>
+<script src="viewer.js?v=8bc451be"></script>
+</body>
+</html>

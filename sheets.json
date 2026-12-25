@@ -1,0 +1,90 @@
+[
+ {
+  "id": "w058",
+  "name": "PHerc. 1447, sheet w058",
+  "title": "PHerc. 1447, sheet w058, reconstruction of 23 December",
+  "w": 3896,
+  "h": 1588,
+  "um": 8.64,
+  "cm": [
+   3.4,
+   1.4
+  ],
+  "start": [
+   1750,
+   804
+  ],
+  "auc": {
+   "reader_v5": 0.881,
+   "studio": 0.871,
+   "kalamos_s": 0.874,
+   "kalamos_l": 0.886
+  }
+ },
+ {
+  "id": "w060",
+  "name": "PHerc. 1447, sheet w060",
+  "title": "PHerc. 1447, sheet w060, reconstruction of 23 December",
+  "w": 2948,
+  "h": 3404,
+  "um": 8.64,
+  "cm": [
+   2.5,
+   2.9
+  ],
+  "start": [
+   2051,
+   700
+  ],
+  "auc": {
+   "reader_v5": 0.837,
+   "studio": 0.81,
+   "kalamos_s": 0.805,
+   "kalamos_l": 0.817
+  }
+ },
+ {
+  "id": "0306b",
+  "name": "PHerc. 0306B, a piece",
+  "title": "PHerc. 0306B, one of 14 pieces",
+  "w": 1024,
+  "h": 1024,
+  "um": 8.64,
+  "cm": [
+   0.9,
+   0.9
+  ],
+  "start": [
+   512,
+   512
+  ],
+  "auc": {
+   "reader_v5": 0.746,
+   "studio": 0.814,
+   "kalamos_s": 0.765,
+   "kalamos_l": 0.846
+  }
+ },
+ {
+  "id": "0846b",
+  "name": "PHerc. 0846B, a piece",
+  "title": "PHerc. 0846B, one of 5 pieces",
+  "w": 1003,
+  "h": 578,
+  "um": 9.362,
+  "cm": [
+   0.9,
+   0.5
+  ],
+  "start": [
+   422,
+   289
+  ],
+  "auc": {
+   "reader_v5": 0.918,
+   "studio": 0.946,
+   "kalamos_s": 0.881,
+   "kalamos_l": 0.912
+  }
+ }
+]
