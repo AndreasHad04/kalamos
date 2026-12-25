@@ -13,13 +13,7 @@
   "start": [
    1750,
    804
-  ],
-  "auc": {
-   "reader_v5": 0.881,
-   "studio": 0.871,
-   "kalamos_s": 0.874,
-   "kalamos_l": 0.886
-  }
+  ]
  },
  {
   "id": "w060",
@@ -35,13 +29,7 @@
   "start": [
    2051,
    700
-  ],
-  "auc": {
-   "reader_v5": 0.837,
-   "studio": 0.81,
-   "kalamos_s": 0.805,
-   "kalamos_l": 0.817
-  }
+  ]
  },
  {
   "id": "0306b",
@@ -57,13 +45,7 @@
   "start": [
    512,
    512
-  ],
-  "auc": {
-   "reader_v5": 0.746,
-   "studio": 0.814,
-   "kalamos_s": 0.765,
-   "kalamos_l": 0.846
-  }
+  ]
  },
  {
   "id": "0846b",
@@ -79,12 +61,6 @@
   "start": [
    422,
    289
-  ],
-  "auc": {
-   "reader_v5": 0.918,
-   "studio": 0.946,
-   "kalamos_s": 0.881,
-   "kalamos_l": 0.912
-  }
+  ]
  }
 ]

@@ -44,14 +44,14 @@
 
   function words() {
     for (const side of SIDES) {
-      const n = show[side], a = s.auc[n]
-      $('tag-' + side).innerHTML = NAMES[n] + (a ? ` <b>${a.toFixed(3)}</b>` : '')
+      const n = show[side]
+      $('tag-' + side).textContent = NAMES[n]
       for (const m in NAMES) buttons[side + m].setAttribute('aria-pressed', m === n)
     }
     const drawn = SIDES.some(q => show[q] === 'label')
     $('where').textContent = `${s.title}, ${s.cm[0]} x ${s.cm[1]} cm. ` + (drawn
       ? 'By hand: black is ink, paper is blank, grey is where nobody judged.'
-      : 'The numbers are the area under the ROC curve on this sheet.')
+      : 'All maps are painted by the same rule.')
   }
 
   async function fetchPicture(url) {
