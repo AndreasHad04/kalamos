@@ -27,6 +27,7 @@ p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'mps
 a = p.parse_args()
 a.out.mkdir(parents=True, exist_ok=True)
 w = find(a.net, a.weights)
+memory.give_back()
 batch = memory.plan(a.device, a.net)[1]
 small, large = [Small(f, a.device, batch['S']) for f in w['small']], Large(w['large'], a.device, batch['L']) if a.net == 'L' else None
 cm2 = seconds = 0

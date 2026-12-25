@@ -19,6 +19,7 @@ from kalamos.nets import Conv, InkNet, PlanarNet
 from kalamos.read import Large, Small, around, seen
 from kalamos.scan import Scan
 from kalamos.surface import Surface
+from kalamos.weights import fetch
 
 HERE = tempfile.TemporaryDirectory(prefix='kalamos_test_')      # removes itself at the end, also when a test fails
 D = Path(HERE.name)
@@ -144,8 +145,29 @@ def test_depth():
     assert np.abs(r(st, ok) - want).max() < 1e-4
 
 
+def test_wrong_input():
+    """what goes wrong is said in one sentence, not with a page of code"""
+    store_v2(D / 'v2w'), sheet(D / 'good')
+    z = json.loads((D / 'v2w' / '.zarray').read_text())
+    (D / 'group').mkdir(), (D / 'group' / 'zarr.json').write_text(json.dumps(dict(zarr_format=3, node_type='group')))
+    (D / 'u2').mkdir(), (D / 'u2' / '.zarray').write_text(json.dumps({**z, 'dtype': '<u2'}))
+    sheet(D / 'empty'), [tifffile.imwrite(D / 'empty' / f'{k}.tif', np.full((40, 40), -1, np.float32)) for k in 'xyz']
+    sheet(D / 'odd'), tifffile.imwrite(D / 'odd' / 'y.tif', np.ones((40, 39), np.float32))
+    sheet(D / 'noscale'), (D / 'noscale' / 'meta.json').write_text('{}')
+    (D / 'broken.bin').write_bytes(b'x')
+    for what, word in ((lambda: fetch('nothing.bin', '', D), 'is missing'), (lambda: fetch('nothing.bin', '', D, 'http://127.0.0.1:9'), 'did not arrive'), (lambda: fetch('broken.bin', 'ab', D), 'is damaged'),
+                       (lambda: Scan(D / 'nowhere'), 'no zarr level'), (lambda: Scan(D / 'group'), 'whole zarr'), (lambda: Scan(D / 'u2'), '8 bit'), (lambda: Surface(D / 'nothing'), 'is missing'),
+                       (lambda: Surface(D / 'empty'), 'is empty'), (lambda: Surface(D / 'odd'), 'same size'), (lambda: Surface(D / 'noscale'), 'needs scale')):
+        try:
+            what()
+        except SystemExit as e:
+            assert str(e).startswith('kalamos: ') and word in str(e), e
+        else:
+            raise AssertionError(word)
+
+
 def test_memory():
-    tile, batch, chunks, limit = memory.plan('cpu', 'S', 12e9) if memory.psutil.virtual_memory().available > 16e9 else (512, {'S': 1}, 1, 12e9)
+    tile, batch, chunks, limit = memory.plan('cpu', 'S', 12e9) if memory.available() > 16e9 else (512, {'S': 1}, 1, 12e9)
     assert tile >= 512 and batch['S'] == 1 and limit <= 12e9
     try:
         memory.plan('cpu', 'L', 2e9)
@@ -153,6 +175,16 @@ def test_memory():
         assert 'not enough memory' in str(e)
     else:
         raise AssertionError('2 GB should not be enough')
+    # a job with a limit one level above its step (cgroup v2), a container with one of its own (v1), and no limit
+    v2, v1, none = D / 'v2groups', D / 'v1groups', D / 'nogroups'
+    (v2 / 'job' / 'step').mkdir(parents=True), (v1 / 'memory' / 'box').mkdir(parents=True), none.mkdir()
+    (v2 / 'job' / 'memory.max').write_text('3000000000\n'), (v2 / 'job' / 'memory.stat').write_text('anon 1000000000\nfile 1900000000\nshmem 0\n')
+    (v2 / 'job' / 'step' / 'memory.max').write_text('max\n'), (v1 / 'memory' / 'box' / 'memory.limit_in_bytes').write_text('1500000000\n')
+    for root, line, want in ((v2, '0::/job/step', 2e9), (v1, '9:memory:/box', 1.5e9), (none, '0::/', None)):
+        (D / 'own').write_text(line + '\n')
+        got, free = memory.available(D / 'own', root), memory.psutil.virtual_memory().available
+        assert got <= want if want else abs(got - free) < 2e9, (line, got)
+        assert not want or free < want or got == want, (line, got)
 
 
 for name, test in list(globals().items()):

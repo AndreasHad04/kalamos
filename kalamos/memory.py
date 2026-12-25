@@ -4,6 +4,7 @@ import os
 import sys
 import threading
 import time
+from pathlib import Path
 
 import psutil
 import torch
@@ -12,13 +13,53 @@ GB = 1e9
 TILES = 3072, 2048, 1024, 512
 
 
+def give_back():
+    """freed blocks of a MB and more go back to the system at once. glibc keeps them for each of the many threads, more than a GB in all"""
+    if sys.platform.startswith('linux'):
+        try:
+            ctypes.CDLL(None).mallopt(-3, 1 << 20)     # M_MMAP_THRESHOLD
+        except (OSError, AttributeError):              # another C library
+            pass
+
+
 def own():
-    """memory this program holds. On a Mac compressed and swapped parts count too"""
+    """memory this program holds. On a Mac compressed and swapped parts count too, on Linux what it shares with others (the libraries) does not"""
     if sys.platform == 'darwin':
         b = (ctypes.c_uint64 * 64)()
         if ctypes.CDLL('/usr/lib/libproc.dylib').proc_pid_rusage(os.getpid(), 2, ctypes.byref(b)) == 0:
             return b[9]
-    return psutil.Process().memory_info().rss
+    m = psutil.Process().memory_info()
+    return m.rss - getattr(m, 'shared', 0)
+
+
+def available(groups='/proc/self/cgroup', root='/sys/fs/cgroup'):
+    """free memory of the machine, or what a job of a cluster or a container may still take, when that is less"""
+    free = psutil.virtual_memory().available
+    try:
+        lines = Path(groups).read_text().splitlines()
+    except OSError:                                    # no Linux
+        return free
+    for line in lines:
+        kind, at = line.split(':', 2)[1:]
+        if kind not in ('', 'memory'):
+            continue
+        top, most, held = (Path(root), 'memory.max', ('anon', 'shmem')) if not kind else (Path(root, 'memory'), 'memory.limit_in_bytes', ('total_rss', 'total_shmem'))
+        d = top / at.strip('/')
+        while True:                                    # a limit can stand on any level above the program
+            try:
+                limit = int((d / most).read_text())
+            except (OSError, ValueError):              # no limit on this level
+                limit = None
+            if limit is not None:
+                try:
+                    stat = dict(l.split() for l in (d / 'memory.stat').read_text().splitlines())
+                except (OSError, ValueError):
+                    stat = {}
+                free = min(free, max(0, limit - sum(int(stat.get(k, 0)) for k in held)))
+            if d == top or d == d.parent:
+                break
+            d = d.parent
+    return free
 
 
 def keep(limit):
@@ -40,8 +81,7 @@ MOST = {('cuda', 'L'): 8, ('cuda', 'S'): 16, ('mps', 'L'): 2, ('mps', 'S'): 4, (
 
 def plan(device, net, limit=None, tile=None, rim=384, layers=31):
     """tile, windows at once for both nets, bytes for chunks of the scan, limit. Ends with a plain sentence when it cannot work"""
-    free = psutil.virtual_memory().available
-    limit = min(limit or 1e18, 0.8 * free)
+    limit = min(limit or 1e18, 0.8 * available())
     base, room = 0.7e9, limit
     batch = {}
     nets = ('L', 'S') if net == 'L' else ('S',)

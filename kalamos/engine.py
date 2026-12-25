@@ -1,15 +1,20 @@
 """The 3D net on kernels of its own (engine/, built with engine/build.sh). Only for RTX PRO 6000 Blackwell cards and only for speed: everywhere else, and when the library is not built, PyTorch reads the same maps."""
 import ctypes
+import sys
 from pathlib import Path
 
 import torch
 
-LIB = Path(__file__).resolve().parent.parent / 'engine' / 'studiofast.so'
+from . import __version__
+from .surface import HOME
+
+# in a clone, or where engine/build.sh puts it for the installed program
+PLACES = Path(__file__).resolve().parent.parent / 'engine' / 'studiofast.so', HOME / 'engine' / f'studiofast-{__version__}.so'
 
 
 class Engine:
-    def __init__(self, weights, batch, win):
-        lib = ctypes.CDLL(str(LIB))
+    def __init__(self, library, weights, batch, win):
+        lib = ctypes.CDLL(str(library))
         lib.st_new.restype, lib.st_new.argtypes = ctypes.c_void_p, [ctypes.c_char_p, ctypes.c_int, ctypes.c_int, ctypes.c_int]
         lib.st_run.restype, lib.st_run.argtypes = None, [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p]
         torch.zeros(1, device='cuda')
@@ -33,10 +38,11 @@ class Engine:
 
 
 def load(weights, batch, win):
-    if not LIB.exists() or torch.cuda.get_device_capability() != (12, 0):
+    library = next((f for f in PLACES if f.exists()), None)
+    if library is None or torch.cuda.get_device_capability() != (12, 0):
         return None
     try:
-        return Engine(weights, batch, win)
+        return Engine(library, weights, batch, win)
     except (AssertionError, OSError) as e:
-        print('engine not used:', e, flush=True)
+        print('kalamos: the engine is not used:', e, file=sys.stderr, flush=True)
         return None

@@ -36,14 +36,16 @@ class Surface:
         for f in ('x.tif', 'y.tif', 'z.tif', 'meta.json'):
             if not (d / f).exists():
                 raise SystemExit(f'kalamos: {d / f} is missing, a surface is a folder with x.tif, y.tif, z.tif and meta.json')
-        meta = json.loads((d / 'meta.json').read_text())
-        p = np.stack([tifffile.imread(d / f'{k}.tif').astype(np.float32) for k in 'zyx'], -1)
+        meta, p = json.loads((d / 'meta.json').read_text()), [tifffile.imread(d / f'{k}.tif') for k in 'zyx']
+        if 'scale' not in meta or p[0].ndim != 2 or any(k.shape != p[0].shape for k in p) or min(p[0].shape) < 2:
+            raise SystemExit(f'kalamos: {folder} is no flat surface: meta.json needs scale, and x.tif, y.tif and z.tif have to be pictures of the same size')
+        p = np.stack([k.astype(np.float32) for k in p], -1)
         ok = np.isfinite(p).all(-1) & (p >= 0).all(-1) & (p > 0).any(-1)       # empty points are negative or all zero
         if (d / 'mask.tif').exists():
             m = tifffile.imread(d / 'mask.tif')
             ok &= (m[..., 0] if m.ndim == 3 else m) > 0
         if not ok.any():
-            raise SystemExit(f'kalamos: no point of {folder} is filled')
+            raise SystemExit(f'kalamos: the surface {folder} is empty, not one of its points is filled')
         if not ok.all():                                                       # so that no edge is mixed with an empty point
             p = p[tuple(ndimage.distance_transform_edt(~ok, return_distances=False, return_indices=True))]
         n = np.cross(np.gradient(p, axis=0), np.gradient(p, axis=1)).astype(np.float32)

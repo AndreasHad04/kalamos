@@ -22,7 +22,8 @@ def fetch(name, want, folder, address=None):
     """FOLDER/NAME, taken from the release once and checked"""
     f = Path(folder) / name
     if not f.exists():
-        assert address, f'{f} is missing'
+        if not address:
+            raise SystemExit(f'kalamos: {f} is missing')
         f.parent.mkdir(parents=True, exist_ok=True)
         part = f.with_name(name + '.part')
         print('fetching', name, file=sys.stderr, flush=True)
@@ -31,10 +32,14 @@ def fetch(name, want, folder, address=None):
             if n % max(total // block // 100, 1) == 0:
                 print(f'\r{min(n * block, total) / 1e6:.0f} of {total / 1e6:.0f} MB', end='', file=sys.stderr, flush=True)
 
-        urllib.request.urlretrieve(f'{address}/{name}', part, show if sys.stderr.isatty() else None)
+        try:
+            urllib.request.urlretrieve(f'{address}/{name}', part, show if sys.stderr.isatty() else None)
+        except OSError as e:                             # no connection, no such file, or it broke off
+            raise SystemExit(f'kalamos: {address}/{name} did not arrive ({e}). Try again, or fetch it yourself and put it into {f.parent}')
         part.rename(f)
     got = sha(f)
-    assert got == want, f'{f} is not the file this version was tested with (sha256 {got[:16]}, wanted {want[:16]})'
+    if got != want:
+        raise SystemExit(f'kalamos: {f} is damaged or from another version (sha256 {got[:16]}, wanted {want[:16]}). Remove it and start again')
     return f, got
 
 

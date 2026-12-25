@@ -47,18 +47,27 @@ def main():
     depths = [int(d) for d in a.depth.split(',')]
     if max(map(abs, depths)) > 7:
         p.error('--depth goes up to 7 voxels either way')
+    out = Path(a.out)
+    if out.suffix.lower() not in ('.tif', '.tiff'):
+        p.error(f'the map is written as a tif, {a.out} has another ending')
+    out.parent.mkdir(parents=True, exist_ok=True)     # known before the reading, not after it
+    if a.device == 'cpu':
+        print('kalamos: no CUDA card and no Apple GPU in use, the processor reads, that is slow' + ('. --net S is several times faster there' if a.net == 'L' else ''), file=sys.stderr, flush=True)
     t0 = time.time()
+    memory.give_back()
     tile, batch, chunks, limit = memory.plan(a.device, a.net, a.memory and a.memory * 1e9, a.tile)
     memory.keep(limit)
     f, scan = Surface(a.surface, a.shrink), Scan(a.scan, chunks)
     y0, y1, x0, x1 = map(int, a.box.split(',')) if a.box else (0, f.shape[0], 0, f.shape[1])
     y1, x1 = min(y1, f.shape[0]), min(x1, f.shape[1])
+    if not (0 <= y0 < y1 and 0 <= x0 < x1):
+        raise SystemExit(f'kalamos: the box {a.box} (top,bottom,left,right) does not lie on this sheet, it has {f.shape[0]} rows and {f.shape[1]} columns')
     w = find(a.net, a.weights)
     small = [Small(q, a.device, batch['S']) for q in w['small']]
     large = Large(w['large'], a.device, batch['L'], not a.no_engine, (y1 - y0) * (x1 - x0) > 2e7, a.raw) if a.net == 'L' else None
     sides = ('up', 'down') if a.side == 'both' else (a.side,)
     maps = {(s, d): np.zeros((y1 - y0, x1 - x0), np.uint8) for s in sides for d in depths}
-    papyrus = 0
+    sheet = papyrus = 0
     nets = ([large] if large else []) + small
     for y in range(y0, y1, tile):
         for x in range(x0, x1, tile):                 # the map does not depend on the tiles, see Reader.starts
@@ -66,16 +75,20 @@ def main():
             a0, a1, b0, b1 = around(nets, f.shape, t, sides)
             st, ok = cut(scan, f, a0, a1, b0, b1, 31, a.device)
             here = ok[t[0] - a0:t[1] - a0, t[2] - b0:t[3] - b0]
-            if not here.any():
+            held = int((st[11:20, t[0] - a0:t[1] - a0, t[2] - b0:t[3] - b0].any(0) & here).sum())      # air is 0 in a masked scan
+            sheet, papyrus = sheet + int(here.sum()), papyrus + held
+            if not held:
                 continue
-            papyrus += int(here.sum())
             for s, d in maps:
                 for r in nets:
                     r.move = d
                 m = [seen(r, s, st, ok, (a0, b0), f.shape, t) for r in nets]
                 maps[s, d][t[0] - y0:t[1] - y0, t[2] - x0:t[3] - x0] = np.round(ink(mix(m[0] if large else None, m[-2:]), here) * 255)
             print(f'{time.time() - t0:.0f} s, row {y}, column {x}, {scan.fetched / 1e6:.0f} MB of the scan read, {memory.own() / 1e9:.1f} GB in use', file=sys.stderr, flush=True)
-    out = Path(a.out)
+    if not papyrus:
+        raise SystemExit('kalamos: nothing was read, ' + ('where this sheet lies the scan is empty. Is it the scan the sheet was traced on, and is --shrink right?' if sheet else 'the sheet has no filled point in this box'))
+    if papyrus < sheet / 2:
+        print(f'kalamos: only {papyrus / sheet:.0%} of this sheet lies in papyrus, elsewhere the scan is empty. Is it the scan the sheet was traced on, and is --shrink right?', file=sys.stderr, flush=True)
     plain = 0 if 0 in depths else depths[0]
     for s, d in maps:
         end = ('' if s == sides[0] else f'.{s}') + ('' if d == plain else f'.depth{d:+d}')

@@ -22,13 +22,13 @@ def decoder(name, config):
         try:
             import vc_delta3d
         except ImportError:
-            raise SystemExit('this scan needs one more package: pip install vc-delta3d')
+            raise SystemExit('kalamos: this scan needs one more package: pip install vc-delta3d (ready for Python 3.12, 3.13 and 3.14)')
         return lambda b, n: vc_delta3d.decompress(b, n)
     import numcodecs
     try:
         codec = numcodecs.get_codec({'id': name, **config})
     except (ValueError, TypeError) as e:
-        raise SystemExit(f'the scan is packed with {name}, which is not known here ({e})')
+        raise SystemExit(f'kalamos: the scan is packed with {name}, which is not known here ({e})')
     return lambda b, n: codec.decode(b)
 
 
@@ -44,8 +44,10 @@ class Scan:
         if v2 is None:
             v3 = self._get('zarr.json')
             if v3 is None:
-                raise SystemExit(f'no zarr level at {self.place} (the address has to end with the level, for example scan.zarr/0)')
+                raise SystemExit(f'kalamos: no zarr level at {self.place}. The address has to end with the level, for example scan.zarr/0')
         z = json.loads(v2 or v3)
+        if 'shape' not in z:
+            raise SystemExit(f'kalamos: {self.place} is a whole zarr, the address has to end with one of its levels, for example {self.place}/0')
         self.shape, self.inner = tuple(z['shape']), None
         if v2:
             kind, c = z['dtype'], z['compressor'] or {}
@@ -63,7 +65,8 @@ class Scan:
                 self.inner, self.chunk = tuple(a // b for a, b in zip(self.chunk, small)), small
             last = codecs[-1]
             self.decode = decoder(last['name'], {k: v for k, v in last.get('configuration', {}).items() if last['name'] != 'bytes'})
-        assert np.dtype(kind) == np.uint8, f'the scan has {kind} values, 8 bit are needed'
+        if np.dtype(kind) != np.uint8:
+            raise SystemExit(f'kalamos: the scan at {self.place} has {np.dtype(kind)} values, only scans with 8 bit (uint8) can be read. The Challenge publishes every volume in 8 bit too')
 
     def _get(self, name, part=None):
         """a file or a part of it (first byte and length, or minus the length for its end), None when it does not exist"""

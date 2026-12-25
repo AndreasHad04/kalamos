@@ -1,9 +1,13 @@
 """Ink maps from layers. Both readers take (31, h, w) bytes with the sheet in the middle and the text side at the higher layers (turn the stack round for the other side), and give logits."""
+import os
+
 import numpy as np
 import torch
 import torch.nn.functional as F
 
 from . import engine
+
+os.environ.setdefault('TRITON_DEFAULT_FP_FUSION', '1')      # what the compiler does anyway, said so that it does not warn
 
 
 def level(x, least):
