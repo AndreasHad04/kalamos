@@ -1,0 +1,13 @@
+{
+ "address": "https://github.com/AndreasHad04/kalamos/releases/download/v1.0",
+ "small": [
+  "kalamos_s_a.safetensors",
+  "kalamos_s_b.safetensors"
+ ],
+ "large": "kalamos_l.safetensors",
+ "files": {
+  "kalamos_s_a.safetensors": "12a0bd0573ebdd64327fe110bd5c08f7419590304c9d1adc3a42283b33e06bf9",
+  "kalamos_s_b.safetensors": "f242862c75100fc5d48d705eee1a8d2e8e0ef69fee718cee76e1f037cee3ee9e",
+  "kalamos_l.safetensors": "642e1f8209c853f8f198bc27a7d9e576e5cbab9723f986ef169fd2471ebb2d8e"
+ }
+}

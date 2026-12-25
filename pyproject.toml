@@ -1,0 +1,20 @@
+[project]
+name = "kalamos"
+version = "0.1"
+description = "Reads carbon ink on flattened sheets of the Herculaneum scrolls"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = ["numpy", "scipy", "tifffile", "numcodecs", "safetensors", "psutil", "urllib3", "torch>=2.4", "vc-delta3d; python_version >= '3.12'"]
+
+[project.scripts]
+kalamos = "kalamos.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["kalamos"]
+
+[tool.setuptools.package-data]
+kalamos = ["weights.json"]
