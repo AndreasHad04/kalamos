@@ -142,5 +142,3 @@ PHerc. 1447, 0306B and 0846B were in none of it.
 The code and KALAMOS S are under the MIT License. The 3D net of KALAMOS L is a changed version of the Studio weights by Priyank Aranke, which are under CC BY-NC 4.0, so it carries the same licence. Changed: trained on with the data above, then averaged with the original. `NOTICE.md` names everything that is in here.
 
 The scans, meshes and ink maps are by the Vesuvius Challenge and EduceLab (CC BY-NC 4.0). The labels of PHerc. 1447 are by [Youssef Nader](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces) (CC BY-NC 4.0), those of PHerc. 0306B and 0846B by Jeff Chen, from [HercuLabels](https://huggingface.co/datasets/Dreamskid/herculabels) (these zones are under MIT). OneSheet Bench is by lazyyboyyy. The engine stands on the kernels of HerculeX by Adam Betka (MIT).
-
-This work was supported by computing time awarded on the Aphroditi infrastructure of the High Performance Computing and AI Facility of The Cyprus Institute under project ID p423.
