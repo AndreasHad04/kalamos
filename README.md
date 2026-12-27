@@ -59,7 +59,7 @@ What this test cannot see:
 * It counts pixels and no letters.
 * Nobody can reach 1 on labels drawn by hand. The published ink maps of the four times finer scans get 0.93 there, on the mean of four other scrolls, because some strokes were completed over cracks and some ink was not drawn.
 
-The blank papyrus below is measured with a test by somebody else, [OneSheet Bench](https://github.com/praysimanjuntak/onesheet/blob/main/docs/ink.md#bench-full) by lazyyboyyy. I ran its script as it is and get the numbers of its page for Reader V5 and Argus V3.
+The blank papyrus below is measured with a test by somebody else, [OneSheet Bench](https://github.com/praysimanjuntak/onesheet/blob/main/docs/ink.md#bench-full) by lazyyboyyy. I ran its script as it is and get the numbers of its page for Reader V5 and Argus V3. On 27 December lazyyboyyy ran both nets of KALAMOS there too and gets my numbers: L calls 12.2% of the blank papyrus ink, S 15.8%, when 80% of the ink is found. Without PHerc. 0841, which Studio and so L had in the training, it's 11.6% for L.
 
 ## Where it goes wrong
 
@@ -81,7 +81,7 @@ pip install git+https://github.com/AndreasHad04/kalamos
 kalamos SURFACE SCAN OUT.tif
 ```
 
-The weights come with the first run (S 276 MB, L 893 MB more) and are checked. SURFACE is a sheet as VC3D writes it (tifxyz), SCAN one level of the zarr scan it was traced on. Both can be addresses. Nothing has to be downloaded first, only the pieces of the scan that the sheet passes through are read. On Windows install the CUDA build of [PyTorch](https://pytorch.org/get-started/locally/) first, plain `pip` brings the one for the processor. Scans packed as `.vcd3d.zarr`, like the reconstructions of 23 December, need Python 3.12, 3.13 or 3.14:
+The weights come with the first run (S 276 MB, L 893 MB more) and are checked. They also lie on Hugging Face, [S](https://huggingface.co/andreashad/kalamos-s) and [L](https://huggingface.co/andreashad/kalamos-l). SURFACE is a sheet as VC3D writes it (tifxyz), SCAN one level of the zarr scan it was traced on. Both can be addresses. Nothing has to be downloaded first, only the pieces of the scan that the sheet passes through are read. On Windows install the CUDA build of [PyTorch](https://pytorch.org/get-started/locally/) first, plain `pip` brings the one for the processor. Scans packed as `.vcd3d.zarr`, like the reconstructions of 23 December, need Python 3.12, 3.13 or 3.14:
 
 ```
 B=https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1447
