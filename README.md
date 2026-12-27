@@ -1,9 +1,9 @@
 # KALAMOS, an ink reader for flat sheets
 
-KALAMOS reads ink on flattened sheets of the Herculaneum scrolls. It takes a mesh and a scan, from your disk or straight from the server of the Vesuvius Challenge, and writes the ink map. One command, on a CUDA card, on a Mac or on a plain processor. On scrolls that are new to all of them the larger of its two nets reads about as well as [Studio](https://huggingface.co/paranke/vesuvius-studio-multiscroll-cpt-20261023) by Priyank Aranke and [Reader V5](https://huggingface.co/domenicor046/reader-v5) by KLAVIS, the small one a little less well and faster. Thanks to both for putting their nets out. So pick by speed and licence, and read your own sheet with more than one of them.
+KALAMOS reads ink on flattened sheets of the Herculaneum scrolls. It takes a mesh and a scan, from your disk or straight from the server of the Vesuvius Challenge, and writes the ink map. One command, on a CUDA card, on a Mac or on a plain processor. It has two nets, a small fast one and a larger one. Every reader makes its own mistakes, so read a sheet with more than one, for example [Studio](https://huggingface.co/paranke/vesuvius-studio-multiscroll-cpt-20261023) by Priyank Aranke and [Reader V5](https://huggingface.co/domenicor046/reader-v5) by KLAVIS. Thanks to both for putting their nets out.
 
-* **KALAMOS S** is the small net. Code and weights are MIT and nothing in it has seen a reserved top third, so it is clean for every use. It reads 263 cm² a minute on one RTX PRO 6000.
-* **KALAMOS L** is S with a 3D net beside it, 69 cm² a minute. The 3D net grew out of Studio by Priyank Aranke, its weights are CC BY-NC 4.0. **A part of them was trained on the reserved top thirds of eight prize scrolls. By the rules of the 3D Ink Detection Prize nobody may use it in an entry there, and no labels for an entry may come from it.** Why it is in there: I compete for that prize too. A net of the same kind without that part is in my own entry and comes out with it by 10 January 2027.
+* **KALAMOS S** is the small net. Code and weights are MIT, and there is no reserved top third in it. It reads 263 cm² a minute on one RTX PRO 6000.
+* **KALAMOS L** is S with a 3D net beside it, 69 cm² a minute. The 3D net grew out of Studio by Priyank Aranke, its weights are CC BY-NC 4.0. **A part of them was trained on the reserved top thirds of eight prize scrolls. By the rules of the 3D Ink Detection Prize nobody may use it in an entry there, and no labels for an entry may come from it.** A version of L without that part comes out by 10 January 2027.
 
 ![The same places read by Reader V5 and by KALAMOS, beside the scan and the label](pictures/pairs.jpg)
 
@@ -63,11 +63,11 @@ The blank papyrus below is measured with a test by somebody else, [OneSheet Benc
 
 ## Where it goes wrong
 
-![30 places drawn by lot, the scan beside the map of KALAMOS L, every fault circled](pictures/by_lot.jpg)
+![30 places picked at random, the scan beside the map of KALAMOS L, every fault circled](pictures/by_lot.jpg)
 
-*30 places of about 1 cm on the three new scrolls, drawn by lot. Red: a mark where the label has nothing. Blue: a stroke of the label that the map does not show. Pale in the scan: papyrus nobody has judged, a mark is only circled there when something in the scan can be seen under it.*
+*30 random places of about 1 cm on the three new scrolls. Red: a mark where the label has nothing. Blue: a stroke of the label that the map does not show. Pale in the scan: papyrus nobody has judged, a mark is only circled there when something in the scan can be seen under it.*
 
-* **Of 50 letters on these places 17 come out whole,** 26 broken and 7 not at all. 41 strokes of 1 mm or more are missing. 81 marks stand where the label has nothing, 43 of them on a crack or a hole in the papyrus, 2 at its edge, 1 on a fibre. Under the other 35 nothing can be seen in the scan, three of those look like a letter nobody drew. Whole means that the shape can be told without the label. The places were looked at one by one and enlarged, the scan beside the map of L. The rule and the draw were fixed before, the marks were closed before any score of these places was known. It was one pass, nobody has repeated it ([every mark with its position](exam/by_lot.json)).
+* **Of 50 letters on these places 17 come out whole,** 26 broken and 7 not at all. 41 strokes of 1 mm or more are missing. 81 marks stand where the label has nothing, 43 of them on a crack or a hole in the papyrus, 2 at its edge, 1 on a fibre. Under the other 35 nothing can be seen in the scan, three of those look like a letter nobody drew. Whole means that the shape can be told without the label. The places were checked one by one on enlarged pictures, the scan beside the map of L. The rule and the draw were fixed before, the marks were closed before any score of these places was known. It was one pass and has not been repeated ([every mark with its position](exam/by_lot.json)).
 * **It calls blank papyrus ink.** Set so that 80% of the ink is found, KALAMOS L marks 14.2% of the blank papyrus of PHerc. 0841 and KALAMOS S 16.2%, on PHerc. 1447 it is 27.4% and 33.1%. Studio, which the 3D net of L started from, had PHerc. 0841 in its training, so the 14.2% of L is not a clean number there. S and the nets it was made from have not seen that scroll, and nothing in KALAMOS has seen PHerc. 1447.
 * **It needs a mesh that lies on the sheet.** Where the mesh leaves it, the map shows the neighbour or nothing, and a few voxels count: one page of PHerc. 0306B goes from 0.69 to 0.78 when it is read two voxels deeper. Where you are not sure, read several depths and look (`--depth`).
 * **A mesh can lie either way round.** Most show the text as one reads it, some as in a mirror, and there the text lies on the other side of the sheet. On the wrong side L falls from 0.859 to 0.575 on the new scrolls. So when you see no letters, try `--side both` before anything else.
@@ -136,6 +136,10 @@ Differences below the error bar mean nothing. The script also gives the error of
 PHerc. 1447, 0306B and 0846B were in none of it.
 
 **The reserved top thirds of the Grand Prize scrolls:** KALAMOS S has seen none of them, neither as scan nor through a label or a teacher. Its sheets end below them. Its labels are the ink maps the Challenge publishes for four other scrolls and the maps of the two nets it started from, and none of the 13 scrolls is in the training lists of those two. KALAMOS L has: the last stage, a tenth of its 3D net, learned from 241 cm² inside the reserved thirds of eight scrolls.
+
+**What stays.** The weights and the test pages of release v1.0 are not replaced, so a number measured with them can be measured again. New weights get a new name.
+
+**What it ran on.** Both nets were trained on RTX PRO 6000 cards.
 
 ## Licences and thanks
 
