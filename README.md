@@ -59,7 +59,7 @@ What this test cannot see:
 * It counts pixels and no letters.
 * Nobody can reach 1 on labels drawn by hand. The published ink maps of the four times finer scans get 0.93 there, on the mean of four other scrolls, because some strokes were completed over cracks and some ink was not drawn.
 
-The blank papyrus below is measured with a test by somebody else, [OneSheet Bench](https://github.com/praysimanjuntak/onesheet/blob/main/docs/ink.md#bench-full) by lazyyboyyy. I ran its script as it is and get the numbers of its page for Reader V5 and Argus V3. On 27 December lazyyboyyy ran both nets of KALAMOS there too and gets my numbers: L calls 12.2% of the blank papyrus ink, S 15.8%, when 80% of the ink is found. Without PHerc. 0841, which Studio and so L had in the training, it's 11.6% for L.
+The blank papyrus below is measured with a test by somebody else, [OneSheet Bench](https://github.com/praysimanjuntak/onesheet/blob/main/docs/ink.md#bench-full) by lazyyboyyy. I ran its script as it is and get the numbers of its page for Reader V5 and Argus V3. On 27 December lazyyboyyy ran both nets of KALAMOS there too: L calls 12.2% of the blank papyrus ink, S 15.9%, when 80% of the ink is found. Without PHerc. 0841, which Studio and so L had in the training, it's 11.6% for L.
 
 ## Where it goes wrong
 
