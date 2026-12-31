@@ -38,4 +38,4 @@ if device == 'cuda':
     torch.cuda.synchronize()
 seconds = time.time() - t
 most = free - torch.cuda.mem_get_info()[0] if device == 'cuda' else top[0] - before
-print(f'{device} {net} {how or "as shipped"}, {k} windows: loaded {fixed / 1e9:.2f} GB, most {most / 1e9:.2f} GB, first pass {seconds:.1f} s')
+print(f'{device} {net} {how or "as shipped"}, {k} windows: loaded {fixed / 1e9:.2f} GB, most {most / 1e9:.2f} GB, first run {seconds:.1f} s')
